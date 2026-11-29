@@ -1,0 +1,18 @@
+\section{Who Builds the Templates?}\label{sec:templates}
+
+The pools that 0xB10C groups with AntPool by template similarity \cite{b10c2024templates,b10c2025invalidjobs,b10c2026friends} followed AntPool on fees but not on code. All \FriendsBig{} of them with at least \MinBlocksPool{} blocks adopted the sub-1~sat/vB floor within \FriendsSubOneMaxLag{} days of AntPool. \FriendsNeverCode{} of them never adopted any of the four Lightning safety rules, although AntPool adopted TRUC on \TrucAntDate{} and the other three on \OnePcAntDate{} (Table~\ref{tab:templates}). Pool behavior thus tests the grouping, which 0xB10C drew from template contents.
+
+The holdouts were not short of demand. Had the \FriendsNeverCodeNoLux{} holdouts other than Luxor carried TRUC transactions at the rate of the other pools, \FriendsNeverCodeTrucExpNoLux{} of their blocks would have done so; none did. With that many expected, zero cannot be chance (one-sided Poisson test). We report every total with and without Luxor, whose membership in the group is the least certain; the result does not change. The token-minting chains of Section~\ref{sec:data} give a second, independent check: they need both P2A relay and the sub-1~sat/vB floor. They appear in \RunesNonFriendsSharePct{}\% of other pools' blocks from \RunesBurstDate{} and in \RunesAntSharePct{}\% of AntPool's, but in none of the holdouts' \RunesFriendsNoLuxBlocks{} blocks.
+
+Braiins Pool shows what an upgrade looks like from outside. Until \TrucBraiinsDate{} it mined no TRUC transaction in \BraiinsPreTrucBlocks{} blocks, where \BraiinsPreTrucExp{} were expected, while following AntPool onto the sub-1~sat/vB floor. Within two days it adopted TRUC (\TrucBraiinsLagAbs{} days after \texttt{v28.0} shipped it) alongside 1p1c packages, ephemeral dust, P2A spends and large single \texttt{OP\_RETURN} outputs. At the same time, it began mining the token chains in \RunesBraiinsSharePct{}\% of its blocks. That all five changed together fits a move to newer template software in one step.
+
+The simplest reading is that the holdouts build templates with older software, shared or common to the group: a fee floor is a setting their operators changed, a new rule is code they did not have. For Lightning users, the rules in force in these pools' blocks are set by when that software is updated, not by Core's release dates.
+
+\begin{table*}[t]
+\centering
+\caption{The Pools Grouped With AntPool by Template Similarity: Fee Floor Followed Within Days, Code Rules Not Adopted (Shown With and Without Luxor)}
+\label{tab:templates}
+\resizebox{\textwidth}{!}{\input{tables/table_templates}}
+\vspace{1mm}
+{\footnotesize $^{\dagger}$Luxor's membership in the group is the least certain; the summary rows therefore show both cohorts. CloverPool includes blocks tagged BTC.com.}
+\end{table*}

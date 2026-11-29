@@ -1,0 +1,23 @@
+\section{Background and Prior Work}\label{sec:background}
+
+\subsection{Mempool Policy, Settings and Code}
+Bitcoin separates consensus, which every node enforces on blocks, from mempool policy, which each node applies to unconfirmed transactions before they reach a block. Because policy is not consensus, a pool may mine a valid transaction that most nodes would not relay \cite{b10c2024nonstandard,mollakhani2026linearization}. Most transactions, however, reach pools through the peer-to-peer network, so what nodes relay shapes what pools see.
+
+A pool can change some rules with a startup setting. The fee floors (\texttt{-minrelaytxfee}, \texttt{-blockmintxfee}) and the \texttt{OP\_RETURN} size limit (\texttt{-datacarriersize}) are settings. Other rules are written into the code. Before \texttt{v28.0}, no setting made version-3 transactions standard, and before \texttt{v30.0} none allowed several \texttt{OP\_RETURN} outputs in one transaction; mainnet nodes refuse \texttt{-acceptnonstdtxn}. A pool that wants such a rule earlier must run newer or patched software, or take transactions outside the peer-to-peer network. MARA's Slipstream \cite{mara2024slipstream} is one such direct-submission service; private intake of this kind makes transaction ordering harder to audit \cite{messias2021selfish,messias2023dissecting}.
+
+Pools build block templates, and the template decides which policy is in force. A few large pools appear to share templates: 0xB10C found AntPool and several other pools mining near-identical transaction sets and sending their miners the same invalid jobs \cite{b10c2024templates,b10c2025invalidjobs,b10c2026friends}. Template building can also move to individual miners. OCEAN's DATUM protocol lets its miners build their own templates \cite{hughes2024datum}; Stratum V2 job declaration lets a miner declare a template to a pool \cite{sv2jdspec}, first used for a mainnet block in June 2026 \cite{dmnd2026jd}; and P2Pool v2 has every node fetch templates from its operator's own Bitcoin node \cite{p2poolv2repo}. Where these systems run, a pool label stands for many template builders (Section~\ref{sec:limitations}).
+
+\subsection{The 2024--2026 Wave}
+Table~\ref{tab:registry} lists the rules we study and how each shipped. Four serve Lightning and other contracts that pre-sign transactions: TRUC limits a transaction's unconfirmed family so that it is harder to pin, 1p1c package relay lets a fee-paying child carry a zero-fee parent, P2A gives a keyless anchor that anyone can spend to add fees, and ephemeral dust allows one tiny output that a child spends in the same block \cite{kumar2026forceclosecosts}. Debate over lowering the default fee floor began by 2022 \cite{bitcoindev2022minrelay} and peaked in mid-2025 \cite{zhao2025minrelay,optech2025minrelaytopic}; PR~\SubOnePR{} cut it to 0.1~sat/vB \cite{core2025pr33106}. \texttt{v30.0} raised the default \texttt{OP\_RETURN} size limit and allowed several such outputs per transaction \cite{core2025v30notes,poinsot2025opreturn}. \texttt{v28.0} also turned on full replace-by-fee by default; blocks cannot show which pools accept replacements, so we measure only its node side \cite{b10c2022fullrbfnodes,todd2023fullrbf}.
+
+\begin{table*}[t]
+\centering
+\caption{The Rules We Study: How Each Shipped in Bitcoin Core, and Whether a Pool Could Turn It On With a Setting}
+\label{tab:registry}
+\resizebox{\textwidth}{!}{\input{tables/table_registry}}
+\vspace{1mm}
+{\footnotesize $^{\ast}$A pool could mine the same pattern with its own fee settings, but receiving such packages from peers needed new Core code.}
+\end{table*}
+
+\subsection{Prior Measurements}
+Community monitors have documented parts of this wave. 0xB10C's monitors list the first pools to mine P2A spends and ephemeral dust and track the Core versions pools run \cite{b10c2025bnocversions,b10c2026p2achart,b10c2026edchart}; an issue on 0xB10C's mainnet-observer lists pools that did not mine zero-fee packages \cite{tankyleo2025issue101}. In mid-2025 mononaut counted sub-1~sat/vB transactions and estimated the hashrate mining them \cite{scoresby2025mononaut}, and trade media reported the shift pool by pool \cite{scandizzo2025normalizan,scandizzo2025antpool,scandizzo2025foundry}. Towns \cite{towns2026opreturn}, Optech \cite{optech2026n393}, Murch \cite{murch2026dune} and orangesurf \cite{orangesurf2025defaultpolicy,orangesurf2026opreturnreport} measured \texttt{OP\_RETURN} use around \texttt{v30.0} for the network as a whole. None of them dates adoption per pool across the whole wave, separates demand from adoption, or compares miners with nodes. Section~\ref{sec:validation} checks our numbers against theirs.

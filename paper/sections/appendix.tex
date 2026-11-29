@@ -1,0 +1,29 @@
+\section{Sensitivity, Reference Dates and Sources}\label{sec:appendix}
+
+\subsection{Sensitivity}
+Table~\ref{tab:sensitivity} runs every rule through the \GridCells{}-cell grid of Section~\ref{sec:methods}: \GridHalfCells{} cells with the relative comparison and \GridHalfCells{} with a fixed threshold. Every relative cell that reaches $T_{50}$ gives the same sign against Core's release, for every 2024--2026 rule and for the 2015 change. Fixed thresholds often never reach $T_{50}$ when demand is scarce, which is why we use the relative comparison. Counting every unknown block and every small pool as adopted from the start raises the adopted share by at most \NonUnitMaxSharePct{}\% and moves no $T_{50}$.
+
+\begin{table*}[t]
+\centering
+\caption{Sensitivity: Each Rule Across the \GridCells{} Grid Cells (\GridHalfCells{} Relative, \GridHalfCells{} Fixed-Threshold)}
+\label{tab:sensitivity}
+\resizebox{\textwidth}{!}{\input{tables/table_sensitivity}}
+\end{table*}
+
+\subsection{Reference Dates}
+Table~\ref{tab:dates} gives $T_{50}$ against all three Core dates, and $T_{80}$. Measured from the merge, every lag is longer; measured from the next major release, the fee floor's lead grows to \SubOneDTFiftyMajorAbs{} days.
+
+\begin{table}[t]
+\centering
+\caption{$T_{50}$ Against Core's First Release, Merge and Next Major Release, and $T_{80}$}
+\label{tab:dates}
+\resizebox{\columnwidth}{!}{\input{tables/table_dates}}
+\end{table}
+
+\subsection{Source Checks}
+Each classification in Table~\ref{tab:registry} comes from the source code at the release tags of \texttt{bitcoin/bitcoin}:
+\begin{itemize}\raggedright
+\item \textbf{Code.} TRUC: \texttt{TX\_MAX\_\-STANDARD\_\-VERSION} rose from 2 to 3 in \texttt{src/policy/policy.h} (\texttt{v27.0} against \texttt{v28.0}). P2A spends: \texttt{v28.0} stopped rejecting spends of the pay-to-anchor witness program as an upgradable witness version (\texttt{src/policy/policy.cpp}). Several \texttt{OP\_RETURN} outputs: the \texttt{multi-op-return} check in \texttt{src/policy/policy.cpp} was removed in \texttt{v30.0}, and mainnet refuses \texttt{-acceptnonstdtxn} (\texttt{src/node/mempool\_args.cpp}).
+\item \textbf{Settings.} The fee floor: \texttt{DEFAULT\_\-MIN\_\-RELAY\_\-TX\_\-FEE} fell from 1000 to 100 satoshis per kilo-virtual-byte, and \texttt{-minrelaytxfee}, \texttt{-incrementalrelayfee} and \texttt{-blockmintxfee} accept lower values. A single large \texttt{OP\_RETURN} output, and the 2015 change, are governed by \texttt{-datacarriersize} (\texttt{v0.10.0} \texttt{src/init.cpp}).
+\item \textbf{Code, but a pool could mine the pattern.} 1p1c packages (\texttt{Find1P1CPackage} in \texttt{src/net\_\-processing.cpp}) and ephemeral dust (\texttt{PreCheckEphemeralTx} in \texttt{src/policy/ephemeral\_\-policy.h}) shipped as new relay code in \texttt{v28.0} and \texttt{v29.0}; a single pool could still mine the same pattern earlier with its own fee settings.
+\end{itemize}

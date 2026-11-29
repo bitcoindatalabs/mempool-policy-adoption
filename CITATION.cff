@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite the paper."
+title: "Code and Aggregate Data for: Who Sets Bitcoin's Mempool Policy? Evidence from Blocks and Node Snapshots, 2024-2026"
+type: software
+authors:
+  - family-names: Kumar
+    given-names: Saurabh
+    affiliation: Bitcoin Data Labs
+    orcid: "https://orcid.org/0009-0004-7944-3492"
+repository-code: "https://github.com/bitcoindatalabs/mempool-policy-adoption"
+url: "https://bitcoindatalabs.org/research.html#mempool-policy-adoption"
+license: MIT
+version: v1.0-arxiv
+date-released: 2026-11-29
+keywords:
+  - Bitcoin
+  - mempool policy
+  - transaction relay
+  - mining pools
+  - block templates
+  - Lightning Network
+  - software adoption
+  - open-source software
+  - measurement
+  - Bitcoin Data Labs

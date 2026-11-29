@@ -1,0 +1,38 @@
+\section{Introduction}\label{sec:intro}
+
+Bitcoin is a payment network whose nodes run open-source software. Before a transaction is mined, every node decides whether to accept it and pass it on, under a local \emph{mempool policy} (also called relay policy, or standardness). Mining pools then build blocks from the transactions that reach them. These rules are not consensus: a block that breaks them is still valid. They decide, however, which transactions a user can get mined without a private arrangement with a pool. Bitcoin Core, the software most nodes run, changes the default rules in its releases.
+
+The changes of 2024--2026 had real stakes. Four of them---version-3 (TRUC) transactions, one-parent-one-child (1p1c) package relay, pay-to-anchor (P2A) outputs and ephemeral dust---let Lightning channels close with zero-fee pre-signed transactions whose fee is added when the channel closes \cite{kumar2026forceclosecosts}. Such an exit can only be mined by a pool that accepts these rules. Another change cut the default fee floor tenfold, to 0.1~sat/vB \cite{core2025pr33106}. A third, the relaxed \texttt{OP\_RETURN} limits of \texttt{v30.0}, set off a public dispute over data in transactions \cite{poinsot2025opreturn,core2025v30notes}. During it, Bitcoin Knots, a derivative of Core that keeps the old limits \cite{knots2026source}, grew to \NodeKnotsMaxPct{}\% of reachable nodes (Section~\ref{sec:res-nodes}).
+
+Who actually sets this policy? Core's maintainers write the defaults. Node operators choose which release, or which client, to run, and so which transactions they pass on. Mining pools choose what goes into blocks, through the block templates they build. A rule is in force for a user only once a pool will mine it. For each change of the 2024--2026 wave, we ask which of the three moved first, and why.
+
+Blocks show what pools mined, not what they refused, so scarce demand hides adoption. Before June 2025, TRUC transactions appeared in at most \TrucNetShareMaxPreJunePct{}\% of blocks in any month; a pool that would mine them and one that would not looked alike. We therefore compare each pool with the rest of the network over the same blocks, with one estimator whose parameters we fixed before running it on any rule. We validate it against every published sighting we found, and against Taproot, which every upgraded pool could mine from the same block. We add daily snapshots of reachable nodes from KIT's monitor \cite{kit2026dsnmonitor} and the fees each rule's transactions paid.
+
+This paper continues a series on how Bitcoin's open-source software reaches the people who run it: client diversity \cite{kumar2026clientdiversity} and patch uptake \cite{kumar2026upgradedynamics} among Lightning nodes, and the cost of Lightning force closes \cite{kumar2026forceclosecosts}, which depends on the rules studied here. We now turn to the base layer's transaction policy.
+
+Who moved first turned on two things: whether a setting was enough, and whether the change paid (Fig.~\ref{fig:chain}, Table~\ref{tab:thesis}):
+\begin{itemize}
+\item \textbf{Fee floor: miners first.} Half the hashrate mined sub-1~sat/vB transactions \SubOneDTFiftyAbs{} days before Core first shipped the lower floor (\SubOneCoreRelease{}, \SubOneCoreDate{}), when no release relayed them by default. The change needed only a setting, and these transactions brought adopters \FeeSubOnePct{}\% of their fee income.
+\item \textbf{Lightning safety rules: Core first, miners months later.} These rules needed new Core code and paid adopters at most \FeeCodeMaxPct{}\% of fee income. Half the hashrate mined them \TrucDTFiftyMonths{} to \PtaDTFiftyMonths{} months after release. \FriendsNeverCode{} of the \FriendsBig{} pools grouped with AntPool by template similarity never adopted any of them.
+\item \textbf{Data carrier: contested.} Half the hashrate mined large \texttt{OP\_RETURN} outputs \OpRetOneDTFiftyAbs{} days after \texttt{v30.0}, and \OpRetOneAdoptedEndPct{}\% by the end of the window. A test we fixed in advance, of whether a startup setting lets pools move first, fails here.
+\item \textbf{Nodes: last on most rules.} On \NodeRulesMinersFirst{} of the \NodeRulesWave{} rules with their own node defaults (both \texttt{OP\_RETURN} forms share one), half the hashrate mined the rule before half of reachable nodes relayed it by default.
+\end{itemize}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig0_upgrade_chain.pdf}
+\caption{For each rule of the 2024--2026 wave: Core's first release carrying it, the day half the hashrate mined it, and the day half of reachable nodes relayed it by default. On the right, the share of their fee income that the rule's transactions paid adopting pools in the \FeeWindowDays{} days after half the hashrate adopted. Open squares: the node date holds in only some of the \NodeVariants{} node variants. Sources: Tables~\ref{tab:thesis} and~\ref{tab:fees}.}
+\label{fig:chain}
+\end{figure*}
+
+\paragraph*{Contributions} We build on the monitoring of 0xB10C \cite{b10c2025bnocversions,b10c2024templates,b10c2026friends}, mononaut \cite{scoresby2025mononaut}, Towns \cite{towns2026opreturn} and others, and reproduce their published numbers. To our knowledge, none of the following has been measured before for a whole wave of changes:
+\begin{enumerate}
+\item Per-pool adoption dates for the full 2024--2026 wave, against three Core dates and across a \GridCells{}-cell sensitivity grid, released as a dataset.
+\item The node side of every rule, including the full-RBF default that blocks cannot show.
+\item The fees each rule paid the pools that adopted it, which turns ``this change pays'' from a label into a measurement.
+\item A test, written down before we ran it, of whether pools lead on changes that need only a setting. It fails; we report it as a negative result, with one observation made after seeing the data.
+\item Behavioral evidence for template sharing: the pools whose block templates resemble AntPool's followed its fee settings within days, but not its code upgrades.
+\item A pool-level timeline of nonstandard \texttt{OP\_RETURN} use before and after \texttt{v30.0}; the one survey of the same period counts the network as a whole \cite{orangesurf2026opreturnreport}.
+\end{enumerate}
+
+The split we measure, between maintainers who write defaults and a few operators who deploy them on their own schedules, resembles what our earlier work found for Lightning node platforms \cite{kumar2026upgradedynamics}: there, too, the deployer's schedule set the pace. Section~\ref{sec:background} covers mempool policy and prior work, Sections~\ref{sec:data} and~\ref{sec:methods} the data and the estimator, Section~\ref{sec:results} the results, Section~\ref{sec:templates} template sharing, and Section~\ref{sec:discussion} what the results mean and their limits.

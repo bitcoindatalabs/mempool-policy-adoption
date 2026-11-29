@@ -1,0 +1,33 @@
+\section{Method and Validation}\label{sec:methods}
+
+\subsection{Why Counting Blocks Fails}
+A pool's blocks show a new rule only when users send transactions that need it. Core \texttt{v28.0} made TRUC transactions standard in October 2024, but until June 2025 they appeared in at most \TrucNetShareMaxPreJunePct{}\% of blocks in any month (Fig.~\ref{fig:demand}). Under a fixed threshold, say \GridSMinPct{}\% of a pool's recent blocks, every pool looks like a holdout until demand arrives. Across our sensitivity grid, fixed thresholds never date half the hashrate for ephemeral dust and P2A spends in \EphDustCellsNoTFifty{} of their \GridHalfCells{} cells (Table~\ref{tab:sensitivity}). An exploratory pass with such thresholds showed the problem; we then fixed the rule below, and its parameters, before running it on any pool.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig3_demand_vs_adoption.pdf}
+\caption{Why demand hides adoption, for TRUC. (a) The adopted hashrate share under our estimator, against the share of all blocks carrying a TRUC transaction each month. (b) Before June 2025 the monthly share never exceeded \TrucNetShareMaxPreJunePct{}\%, far below the smallest fixed threshold in our grid.}
+\label{fig:demand}
+\end{figure}
+
+\subsection{The Estimator}
+We compare each pool with everyone else over the same blocks. A block \emph{carries} a rule if it holds at least $m$ qualifying transactions: $m = 1$ for every rule except sub-1~sat/vB, where low-fee transactions are common and $m = \FrozenMinTxsSubOne{}$. A pool adopts a rule at the first run of $W$ consecutive blocks of its own in which at least \FrozenFloor{} carry it and the share that carries it is at least half the share among all other pools' blocks over the same heights, widened by \RefPadBlocks{} blocks on each side. $W$ is \FrozenWindowRare{} blocks for the rare rules and \FrozenWindowSubOne{} for sub-1~sat/vB. The adoption date is the first carrying block of that run. For sub-1~sat/vB we count only transactions paying 0.1 to 1~sat/vB that no same-block child paid for, so a pool that merely mined a cheap parent with its child does not count.
+
+The adopted share of hashrate on a day is the summed share of the last \HashWinBlocks{} blocks mined by pools that have adopted by then. $T_{50}$ and $T_{80}$ are the first days it reaches one half and four fifths. We measure them in days from Core's first release carrying the rule, backports included; the merge date and the next major release are reference dates (Table~\ref{tab:dates}). For a pool that never adopts, a one-sided Poisson test asks how many of its blocks would have carried the rule had it matched the other pools within \OppWinBlocks{} blocks.
+
+We vary every parameter in a \GridCells{}-cell grid: $W$ in \{\GridWList{}\}, the required share in \{\GridSList{}\}, $m$ in \{\GridMRare{}\} (or \{\GridMHigh{}\} for sub-1~sat/vB), each with the relative comparison and with a fixed threshold. Every relative cell that reaches $T_{50}$ gives the same sign against Core's release for every rule (Table~\ref{tab:sensitivity}).
+
+\subsection{A Test Fixed in Advance}
+Before running it, we wrote down one hypothesis: that pools lead when a change needs only a setting, and wait for Core when it needs code. \texttt{v30.0}'s \texttt{OP\_RETURN} change offers a clean case, because before it one form (a single output over 83 bytes) needed only the \texttt{-datacarriersize} setting and the other (several outputs per transaction) needed new code. The hypothesis is supported if, on \texttt{v30.0}'s release day, the adopted share for the setting form is at least twice that for the code form and more pools mined it; it fails if the code form's share is at least as high.
+
+\subsection{Validation}\label{sec:validation}
+Our counts match every published record we found (Table~\ref{tab:validation}). We find the same first blocks as 0xB10C for every pool he lists as an early P2A or ephemeral-dust miner (\ValBnocPtaExact{} of \ValBnocPtaListed{} and \ValBnocEdExact{} of \ValBnocEdListed{}), the same first Taproot spend (block \ValFirstPtrHeight{}), and Towns's count of multi-\texttt{OP\_RETURN} transactions exactly. We find \ValMononautRatioPct{}\% of mononaut's sub-1~sat/vB transactions, starting from a later block, and are within a percentage point of the hashrate shares reported in the press. orangesurf's \texttt{OP\_RETURN} report names three months with spikes of nonstandard outputs before February 2026 \cite{orangesurf2026opreturnreport}; they are our three largest months, with the same causes.
+
+Taproot is our negative control. It activated by consensus at block \TaprootActivationHeight{} (\TaprootActivationDate{}), so every pool that had upgraded could mine its spends from the same block, and an estimator that works should report no lag. Ours finds \TaprootDayZeroPools{} of the \TaprootPools{} pools adopting on day zero and $T_{50}$ on the activation day itself. The months-long lags below are therefore not an artifact of the estimator.
+
+\begin{table*}[t]
+\centering
+\caption{Validation Against Published Records and the 2021 Taproot Control}
+\label{tab:validation}
+\resizebox{\textwidth}{!}{\input{tables/table_validation}}
+\end{table*}

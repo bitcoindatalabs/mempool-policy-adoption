@@ -1,0 +1,854 @@
+{
+ "repo": "bitcoin/bitcoin",
+ "tags_final": 144,
+ "newest_tag": "v32.1",
+ "fetched_from": "https://github.com/bitcoin/bitcoin.git (git fetch --tags, 2026-11-10)",
+ "rules": [
+  {
+   "id": "R1_TRUC_V3",
+   "category": "protocol_safety",
+   "pr": 29496,
+   "change": "TRUC (version 3) transactions become standard (BIP 431); TRUC rules from PR #28948",
+   "related_prs": [
+    28948
+   ],
+   "predicate": "txs.version = 3",
+   "observable": true,
+   "merge_commit": "6e4d18f37f42894fe9a0d7948c1da3f061fc6b60",
+   "merge_date": "2024-06-07",
+   "merge_subject": "Merge bitcoin/bitcoin#29496: policy: bump TX_MAX_STANDARD_VERSION to 3",
+   "first_release": "v28.0",
+   "first_release_date": "2024-10-01",
+   "backported_to": [],
+   "previous_release_checked": "v27.0",
+   "code_checks": [
+    {
+     "pattern": "TX_MAX_STANDARD_VERSION\\{3\\}",
+     "file": "src/policy/policy.h",
+     "true_at_release": true,
+     "true_at_previous": false,
+     "ok": true
+    },
+    {
+     "pattern": "TRUC_MAX_VSIZE\\{10000\\}",
+     "file": "src/policy/truc_policy.h",
+     "true_at_release": true,
+     "true_at_previous": false,
+     "ok": true
+    },
+    {
+     "pattern": "TRUC_CHILD_MAX_VSIZE\\{1000\\}",
+     "file": "src/policy/truc_policy.h",
+     "true_at_release": true,
+     "true_at_previous": false,
+     "ok": true
+    }
+   ],
+   "related": [
+    {
+     "pr": 28948,
+     "merge_commit": "7143d4388407ab3d12005e55a02d5e8f334e4dc9",
+     "merge_date": "2024-02-09",
+     "subject": "Merge bitcoin/bitcoin#28948: v3 transaction policy for anti-pinning",
+     "first_release": "v27.0"
+    }
+   ],
+   "setting_or_code": {
+    "class": "code",
+    "why": "version 3 was non-standard by a compile-time constant; no option changes it, and -acceptnonstdtxn is refused on mainnet",
+    "evidence": [
+     {
+      "cite": "v27.0:src/policy/policy.h:134",
+      "pattern": "TX_MAX_STANDARD_VERSION\\{2\\}",
+      "must_match": true,
+      "ok": true
+     },
+     {
+      "cite": "v27.0:src/policy/policy.cpp:96",
+      "pattern": "tx.nVersion > TX_MAX_STANDARD_VERSION",
+      "must_match": true,
+      "ok": true
+     },
+     {
+      "cite": "v27.0:src/node/mempool_args.cpp:91",
+      "pattern": "acceptnonstdtxn is not currently supported",
+      "must_match": true,
+      "ok": true
+     }
+    ],
+    "evidence_ok": true
+   },
+   "core_dates": {
+    "primary_first_release_incl_backports": {
+     "release": "v28.0",
+     "date": "2024-10-01"
+    },
+    "merge": {
+     "commit": "6e4d18f37f42",
+     "date": "2024-06-07"
+    },
+    "major_release": {
+     "release": "v28.0",
+     "date": "2024-10-01"
+    }
+   },
+   "verified": true
+  },
+  {
+   "id": "R2_P2A_CREATE",
+   "category": "protocol_safety",
+   "pr": 30352,
+   "change": "Pay-to-Anchor output OP_1 <0x4e73> recognised as standard (TxoutType::ANCHOR); creating one was already standard as an unknown witness v1 program, spending it was not",
+   "predicate": "outputs.script = '\\x51\\x02\\x4e\\x73'::BLOB (script_len = 4)",
+   "observable": true,
+   "merge_commit": "2aff9a36c352640a263e8b5de469710f7e80eb54",
+   "merge_date": "2024-08-02",
+   "merge_subject": "Merge bitcoin/bitcoin#30352: policy: Add PayToAnchor(P2A), `OP_1 <0x4e73>` as a standard output script for spending",
+   "first_release": "v28.0",
+   "first_release_date": "2024-10-01",
+   "backported_to": [],
+   "previous_release_checked": "v27.0",
+   "code_checks": [
+    {
+     "pattern": "IsPayToAnchor",
+     "file": "src/script/script.cpp",
+     "true_at_release": true,
+     "true_at_previous": false,
+     "ok": true
+    }
+   ],
+   "setting_or_code": {
+    "class": "n/a",
+    "why": "creating a P2A output was already standard (unknown witness v1 program); not a tracer",
+    "evidence": [],
+    "evidence_ok": true
+   },
+   "core_dates": {
+    "primary_first_release_incl_backports": {
+     "release": "v28.0",
+     "date": "2024-10-01"
+    },
+    "merge": {
+     "commit": "2aff9a36c352",
+     "date": "2024-08-02"
+    },
+    "major_release": {
+     "release": "v28.0",
+     "date": "2024-10-01"
+    }
+   },
+   "verified": true
+  },
+  {
+   "id": "R3_P2A_SPEND",
+   "category": "protocol_safety",
+   "pr": 30352,
+   "change": "spending a Pay-to-Anchor output (empty witness) becomes standard",
+   "predicate": "an input whose previous output is a P2A output (outputs_link.spend_tx_key of R2 outputs)",
+   "observable": true,
+   "merge_commit": "2aff9a36c352640a263e8b5de469710f7e80eb54",
+   "merge_date": "2024-08-02",
+   "merge_subject": "Merge bitcoin/bitcoin#30352: policy: Add PayToAnchor(P2A), `OP_1 <0x4e73>` as a standard output script for spending",
+   "first_release": "v28.0",
+   "first_release_date": "2024-10-01",
+   "backported_to": [],
+   "previous_release_checked": "v27.0",
+   "code_checks": [
+    {
+     "pattern": "IsPayToAnchor",
+     "file": "src/policy/policy.cpp",
+     "true_at_release": true,
+     "true_at_previous": false,
+     "ok": true
+    }
+   ],
+   "setting_or_code": {
+    "class": "code",
+    "why": "spending a witness v1 non-taproot program fails the standard script flag DISCOURAGE_UPGRADABLE_WITNESS_PROGRAM; script flags are not configurable on mainnet",
+    "evidence": [
+     {
+      "cite": "v27.0:src/policy/policy.h:111",
+      "pattern": "SCRIPT_VERIFY_DISCOURAGE_UPGRADABLE_WITNESS_PROGRAM",
+      "must_match": true,
+      "ok": true
+     },
+     {
+      "cite": "v27.0:src/script/interpreter.cpp:1947",
+      "pattern": "if \\(flags & SCRIPT_VERIFY_DISCOURAGE_UPGRADABLE_WITNESS_PROGRAM\\)",
+      "must_match": true,
+      "ok": true
+     },
+     {
+      "cite": "v27.0:src/node/mempool_args.cpp:91",
+      "pattern": "acceptnonstdtxn is not currently supported",
+      "must_match": true,
+      "ok": true
+     }
+    ],
+    "evidence_ok": true
+   },
+   "core_dates": {
+    "primary_first_release_incl_backports": {
+     "release": "v28.0",
+     "date": "2024-10-01"
+    },
+    "merge": {
+     "commit": "2aff9a36c352",
+     "date": "2024-08-02"
+    },
+    "major_release": {
+     "release": "v28.0",
+     "date": "2024-10-01"
+    }
+   },
+   "verified": true
+  },
+  {
+   "id": "R4_EPHEMERAL_DUST",
+   "category": "protocol_safety",
+   "pr": 30239,
+   "change": "ephemeral dust: a zero-fee parent may carry one dust output if a child in the same package spends it",
+   "predicate": "a non-OP_RETURN output below the dust threshold, in a tx paying 0 fee, spent in the same block",
+   "observable": true,
+   "merge_commit": "b0222bbb4946e03d4a351a11c76bcffd5974a6df",
+   "merge_date": "2024-11-12",
+   "merge_subject": "Merge bitcoin/bitcoin#30239: Ephemeral Dust",
+   "first_release": "v29.0",
+   "first_release_date": "2025-04-11",
+   "backported_to": [],
+   "previous_release_checked": "v28.0",
+   "code_checks": [
+    {
+     "pattern": "PreCheckEphemeralTx|CheckEphemeralSpends",
+     "file": "src/policy/ephemeral_policy.cpp",
+     "true_at_release": true,
+     "true_at_previous": false,
+     "ok": true
+    }
+   ],
+   "setting_or_code": {
+    "class": "code_pattern_settable",
+    "why": "the ephemeral-dust exemption is new code (v29.0), but the on-chain pattern (a zero-fee parent with a dust output spent in the same block) was admissible to a v28 miner's own mempool with -dustrelayfee=0 -minrelaytxfee=0 -blockmintxfee=0, or via 1p1c for the fee",
+    "evidence": [
+     {
+      "cite": "v28.0:src/policy/policy.cpp:145",
+      "pattern": "reason = \"dust\"",
+      "must_match": true,
+      "ok": true
+     },
+     {
+      "cite": "v28.0:src/node/mempool_args.cpp:74,75,78",
+      "pattern": "\"-dustrelayfee\"",
+      "must_match": true,
+      "ok": true
+     },
+     {
+      "cite": "v28.0:src/node/mempool_args.cpp:59,60,64",
+      "pattern": "\"-minrelaytxfee\"",
+      "must_match": true,
+      "ok": true
+     },
+     {
+      "cite": "v28.0:src/node/miner.cpp:90",
+      "pattern": "\"-blockmintxfee\"",
+      "must_match": true,
+      "ok": true
+     },
+     {
+      "cite": "v28.0:src/policy/ephemeral_policy.h (absent)",
+      "pattern": "PreCheckEphemeralTx",
+      "must_match": false,
+      "ok": true
+     },
+     {
+      "cite": "v29.0:src/policy/ephemeral_policy.h:23,48",
+      "pattern": "PreCheckEphemeralTx",
+      "must_match": true,
+      "ok": true
+     }
+    ],
+    "evidence_ok": true
+   },
+   "core_dates": {
+    "primary_first_release_incl_backports": {
+     "release": "v29.0",
+     "date": "2025-04-11"
+    },
+    "merge": {
+     "commit": "b0222bbb4946",
+     "date": "2024-11-12"
+    },
+    "major_release": {
+     "release": "v29.0",
+     "date": "2025-04-11"
+    }
+   },
+   "verified": true
+  },
+  {
+   "id": "R5_SUB_1_SAT_VB",
+   "category": "fee_revenue",
+   "pr": 33106,
+   "change": "default -minrelaytxfee and -incrementalrelayfee lowered to 100 sat/kvB (0.1 sat/vB), -blockmintxfee to 1 sat/kvB (0.001 sat/vB)",
+   "predicate": "0.1 <= txs_link.fee / txs.vsize < 1.0, no output spent in the same block (not a CPFP parent)",
+   "observable": true,
+   "merge_commit": "c99f5c5e1b42b9fe76b859967ba59f5af9db7676",
+   "merge_date": "2025-08-15",
+   "merge_subject": "Merge bitcoin/bitcoin#33106: policy: lower the default blockmintxfee, incrementalrelayfee, minrelaytxfee",
+   "first_release": "v30.0",
+   "first_release_date": "2025-10-09",
+   "backported_to": [
+    {
+     "release": "v28.3",
+     "date": "2025-10-16",
+     "code_checks_true": [
+      true,
+      true,
+      true
+     ]
+    },
+    {
+     "release": "v29.1",
+     "date": "2025-09-03",
+     "code_checks_true": [
+      true,
+      true,
+      true
+     ]
+    }
+   ],
+   "previous_release_checked": "v29.0",
+   "code_checks": [
+    {
+     "pattern": "DEFAULT_MIN_RELAY_TX_FEE\\{100\\}",
+     "file": "src/policy/policy.h",
+     "true_at_release": true,
+     "true_at_previous": false,
+     "ok": true
+    },
+    {
+     "pattern": "DEFAULT_INCREMENTAL_RELAY_FEE\\{100\\}",
+     "file": "src/policy/policy.h",
+     "true_at_release": true,
+     "true_at_previous": false,
+     "ok": true
+    },
+    {
+     "pattern": "DEFAULT_BLOCK_MIN_TX_FEE\\{1\\}",
+     "file": "src/policy/policy.h",
+     "true_at_release": true,
+     "true_at_previous": false,
+     "ok": true
+    }
+   ],
+   "setting_or_code": {
+    "class": "setting",
+    "why": "every floor between a 0.1 sat/vB transaction and a block was an option: -minrelaytxfee, -incrementalrelayfee (the full-mempool floor) and -blockmintxfee, none bounded below; -dustrelayfee touches outputs only",
+    "evidence": [
+     {
+      "cite": "v29.0:src/policy/policy.h:64",
+      "pattern": "DEFAULT_MIN_RELAY_TX_FEE\\{1000\\}",
+      "must_match": true,
+      "ok": true
+     },
+     {
+      "cite": "v29.0:src/node/mempool_args.cpp:59,60,64",
+      "pattern": "\"-minrelaytxfee\"",
+      "must_match": true,
+      "ok": true
+     },
+     {
+      "cite": "v29.0:src/node/mempool_args.cpp:51,52,55",
+      "pattern": "\"-incrementalrelayfee\"",
+      "must_match": true,
+      "ok": true
+     },
+     {
+      "cite": "v29.0:src/node/miner.cpp:98",
+      "pattern": "\"-blockmintxfee\"",
+      "must_match": true,
+      "ok": true
+     },
+     {
+      "cite": "v29.0:src/node/miner.cpp:381",
+      "pattern": "m_options.blockMinFeeRate.GetFee",
+      "must_match": true,
+      "ok": true
+     },
+     {
+      "cite": "v29.0:src/txmempool.cpp:1147",
+      "pattern": "return std::max\\(CFeeRate\\(llround\\(rollingMinimumFeeRate\\)\\), m_opts.incremental_relay_feerate\\)",
+      "must_match": true,
+      "ok": true
+     },
+     {
+      "cite": "v29.0:src/validation.cpp:713,936",
+      "pattern": "min relay fee not met",
+      "must_match": true,
+      "ok": true
+     }
+    ],
+    "evidence_ok": true
+   },
+   "core_dates": {
+    "primary_first_release_incl_backports": {
+     "release": "v29.1",
+     "date": "2025-09-03"
+    },
+    "merge": {
+     "commit": "c99f5c5e1b42",
+     "date": "2025-08-15"
+    },
+    "major_release": {
+     "release": "v30.0",
+     "date": "2025-10-09"
+    }
+   },
+   "verified": true
+  },
+  {
+   "id": "R6_OP_RETURN_UNCAPPED",
+   "category": "fee_revenue",
+   "pr": 32406,
+   "change": "-datacarriersize default raised to 100,000 bytes (effectively uncapped) and several OP_RETURN outputs per transaction allowed (the limit applies to their total size)",
+   "predicate": "a tx with an OP_RETURN script longer than 83 bytes, or with more than one OP_RETURN output",
+   "observable": true,
+   "merge_commit": "f3bbc746647d1fd23bf5cfe357e32f38c5f6319c",
+   "merge_date": "2025-06-09",
+   "merge_subject": "Merge bitcoin/bitcoin#32406: policy: uncap datacarrier by default",
+   "first_release": "v30.0",
+   "first_release_date": "2025-10-09",
+   "backported_to": [],
+   "previous_release_checked": "v29.0",
+   "code_checks": [
+    {
+     "pattern": "MAX_OP_RETURN_RELAY\\{MAX_STANDARD_TX_WEIGHT\\s*/\\s*WITNESS_SCALE_FACTOR\\}|MAX_OP_RETURN_RELAY\\s*=\\s*MAX_STANDARD_TX_WEIGHT|DEFAULT_DATACARRIER_SIZE|MAX_OP_RETURN_RELAY\\{100000\\}|MAX_OP_RETURN_RELAY\\{100'000\\}",
+     "file": "src/policy/policy.h",
+     "true_at_release": true,
+     "true_at_previous": false,
+     "ok": true
+    }
+   ],
+   "setting_or_code": {
+    "class": "mixed",
+    "why": "R6a (one large output) was a setting, R6b (several outputs) needed code",
+    "evidence": [],
+    "evidence_ok": true
+   },
+   "core_dates": {
+    "primary_first_release_incl_backports": {
+     "release": "v30.0",
+     "date": "2025-10-09"
+    },
+    "merge": {
+     "commit": "f3bbc746647d",
+     "date": "2025-06-09"
+    },
+    "major_release": {
+     "release": "v30.0",
+     "date": "2025-10-09"
+    }
+   },
+   "verified": true
+  },
+  {
+   "id": "R6A_OP_RETURN_SINGLE_BIG",
+   "category": "fee_revenue",
+   "pr": 32406,
+   "parent": "R6_OP_RETURN_UNCAPPED",
+   "change": "R6 split: exactly one OP_RETURN output with a push-only script over 83 bytes (default cap lifted)",
+   "predicate": "one OP_RETURN output, script_len > 83, push-only after OP_RETURN (04_opreturn_split.py)",
+   "observable": true,
+   "merge_commit": "f3bbc746647d1fd23bf5cfe357e32f38c5f6319c",
+   "merge_date": "2025-06-09",
+   "merge_subject": "Merge bitcoin/bitcoin#32406: policy: uncap datacarrier by default",
+   "first_release": "v30.0",
+   "first_release_date": "2025-10-09",
+   "backported_to": [],
+   "previous_release_checked": "v29.0",
+   "code_checks": [
+    {
+     "pattern": "MAX_OP_RETURN_RELAY\\s*=\\s*MAX_STANDARD_TX_WEIGHT",
+     "file": "src/policy/policy.h",
+     "true_at_release": true,
+     "true_at_previous": false,
+     "ok": true
+    }
+   ],
+   "setting_or_code": {
+    "class": "setting",
+    "why": "-datacarriersize (no upper bound) sets the maximum OP_RETURN script size; data must be push-only",
+    "evidence": [
+     {
+      "cite": "v29.0:src/node/mempool_args.cpp:85",
+      "pattern": "GetIntArg\\(\"-datacarriersize\"",
+      "must_match": true,
+      "ok": true
+     },
+     {
+      "cite": "v29.0:src/policy/policy.cpp:95",
+      "pattern": "scriptPubKey.size\\(\\) > \\*max_datacarrier_bytes",
+      "must_match": true,
+      "ok": true
+     },
+     {
+      "cite": "v29.0:src/script/solver.cpp:185",
+      "pattern": "scriptPubKey\\[0\\] == OP_RETURN && scriptPubKey.IsPushOnly",
+      "must_match": true,
+      "ok": true
+     }
+    ],
+    "evidence_ok": true
+   },
+   "core_dates": {
+    "primary_first_release_incl_backports": {
+     "release": "v30.0",
+     "date": "2025-10-09"
+    },
+    "merge": {
+     "commit": "f3bbc746647d",
+     "date": "2025-06-09"
+    },
+    "major_release": {
+     "release": "v30.0",
+     "date": "2025-10-09"
+    }
+   },
+   "verified": true
+  },
+  {
+   "id": "R6B_OP_RETURN_MULTI",
+   "category": "fee_revenue",
+   "pr": 32406,
+   "parent": "R6_OP_RETURN_UNCAPPED",
+   "change": "R6 split: two or more OP_RETURN outputs in one transaction become standard",
+   "predicate": "two or more OP_RETURN outputs in one non-coinbase transaction (04_opreturn_split.py)",
+   "observable": true,
+   "merge_commit": "f3bbc746647d1fd23bf5cfe357e32f38c5f6319c",
+   "merge_date": "2025-06-09",
+   "merge_subject": "Merge bitcoin/bitcoin#32406: policy: uncap datacarrier by default",
+   "first_release": "v30.0",
+   "first_release_date": "2025-10-09",
+   "backported_to": [],
+   "previous_release_checked": "v29.0",
+   "code_checks": [
+    {
+     "pattern": "datacarrier_bytes_left",
+     "file": "src/policy/policy.cpp",
+     "true_at_release": true,
+     "true_at_previous": false,
+     "ok": true
+    }
+   ],
+   "setting_or_code": {
+    "class": "code",
+    "why": "a second OP_RETURN output was rejected unconditionally (multi-op-return); -acceptnonstdtxn is refused on mainnet",
+    "evidence": [
+     {
+      "cite": "v29.0:src/policy/policy.cpp:164",
+      "pattern": "reason = \"multi-op-return\"",
+      "must_match": true,
+      "ok": true
+     },
+     {
+      "cite": "v29.2:src/policy/policy.cpp:164",
+      "pattern": "reason = \"multi-op-return\"",
+      "must_match": true,
+      "ok": true
+     },
+     {
+      "cite": "v29.0:src/node/mempool_args.cpp:92",
+      "pattern": "acceptnonstdtxn is not currently supported",
+      "must_match": true,
+      "ok": true
+     },
+     {
+      "cite": "v30.0:src/policy/policy.cpp (absent)",
+      "pattern": "reason = \"multi-op-return\"",
+      "must_match": false,
+      "ok": true
+     }
+    ],
+    "evidence_ok": true
+   },
+   "core_dates": {
+    "primary_first_release_incl_backports": {
+     "release": "v30.0",
+     "date": "2025-10-09"
+    },
+    "merge": {
+     "commit": "f3bbc746647d",
+     "date": "2025-06-09"
+    },
+    "major_release": {
+     "release": "v30.0",
+     "date": "2025-10-09"
+    }
+   },
+   "verified": true
+  },
+  {
+   "id": "R7_TAPROOT_SPEND",
+   "category": "baseline",
+   "pr": 21701,
+   "change": "Taproot (BIP 341/342) activation by Speedy Trial; taproot spends standard from block 709,632",
+   "predicate": "an input spending a witness v1 (P2TR) output, from block 709,632",
+   "observable": true,
+   "merge_commit": "e3b76b6c13f81ca422e2b4c8582a56557c5b8442",
+   "merge_date": "2021-04-16",
+   "merge_subject": "Merge #21701: [0.21] Speedy trial activation for Taproot",
+   "first_release": "v0.21.1",
+   "first_release_date": "2021-04-29",
+   "backported_to": [],
+   "previous_release_checked": "v0.20.0",
+   "code_checks": [
+    {
+     "pattern": "min_activation_height = 709632",
+     "file": "src/chainparams.cpp",
+     "true_at_release": true,
+     "true_at_previous": false,
+     "ok": true
+    }
+   ],
+   "setting_or_code": {
+    "class": "code",
+    "why": "consensus soft fork (activation parameters in code)",
+    "evidence": [],
+    "evidence_ok": true
+   },
+   "core_dates": {
+    "primary_first_release_incl_backports": {
+     "release": "v0.21.1",
+     "date": "2021-04-29"
+    },
+    "merge": {
+     "commit": "e3b76b6c13f8",
+     "date": "2021-04-16"
+    },
+    "major_release": {
+     "release": "v0.21.1",
+     "date": "2021-04-29"
+    }
+   },
+   "verified": true
+  },
+  {
+   "id": "R8_FULL_RBF_DEFAULT",
+   "category": "fee_revenue",
+   "pr": 30493,
+   "change": "-mempoolfullrbf defaults to on: unconfirmed transactions are replaceable without BIP 125 signalling",
+   "predicate": null,
+   "observable": false,
+   "why_not_observable": "a block shows only the winning transaction; whether it replaced a non-signalling one needs mempool observations (e.g. 0xB10C's full-RBF tracking), not chain data",
+   "merge_commit": "902dd14382256c9d33bce667795a64079f3bee6b",
+   "merge_date": "2024-08-05",
+   "merge_subject": "Merge bitcoin/bitcoin#30493: policy: enable full-rbf by default",
+   "first_release": "v28.0",
+   "first_release_date": "2024-10-01",
+   "backported_to": [],
+   "previous_release_checked": "v27.0",
+   "code_checks": [
+    {
+     "pattern": "DEFAULT_MEMPOOL_FULL_RBF\\{true\\}",
+     "file": "src/kernel/mempool_options.h",
+     "true_at_release": true,
+     "true_at_previous": false,
+     "ok": true
+    }
+   ],
+   "setting_or_code": {
+    "class": "setting",
+    "why": "-mempoolfullrbf existed before v28.0 made it the default",
+    "evidence": [
+     {
+      "cite": "v27.0:src/node/mempool_args.cpp:94",
+      "pattern": "\"-mempoolfullrbf\"",
+      "must_match": true,
+      "ok": true
+     }
+    ],
+    "evidence_ok": true
+   },
+   "core_dates": {
+    "primary_first_release_incl_backports": {
+     "release": "v28.0",
+     "date": "2024-10-01"
+    },
+    "merge": {
+     "commit": "902dd1438225",
+     "date": "2024-08-05"
+    },
+    "major_release": {
+     "release": "v28.0",
+     "date": "2024-10-01"
+    }
+   },
+   "verified": true
+  },
+  {
+   "id": "R9_OP_RETURN_80",
+   "category": "fee_revenue",
+   "pr": 5286,
+   "change": "OP_RETURN data limit raised from 40 to 80 bytes (MAX_OP_RETURN_RELAY 83-byte script)",
+   "predicate": "an OP_RETURN script of 43..83 bytes (historic; before the scan window)",
+   "observable": true,
+   "merge_commit": "fcf646c9b08e7f846d6c99314f937ace50809d7a",
+   "merge_date": "2015-02-03",
+   "merge_subject": "Merge pull request #5286",
+   "first_release": "v0.11.0",
+   "first_release_date": "2015-07-10",
+   "backported_to": [],
+   "previous_release_checked": "v0.10.0",
+   "code_checks": [
+    {
+     "pattern": "MAX_OP_RETURN_RELAY = 80|MAX_OP_RETURN_RELAY = 83",
+     "file": "src/script/standard.h",
+     "true_at_release": true,
+     "true_at_previous": false,
+     "ok": true
+    }
+   ],
+   "setting_or_code": {
+    "class": "setting",
+    "why": "from v0.10.0 -datacarriersize set the data-push limit (default 40); v0.9.x had a fixed 40-byte constant with no option",
+    "evidence": [
+     {
+      "cite": "v0.10.0:src/script/standard.h:28",
+      "pattern": "MAX_OP_RETURN_RELAY = 40",
+      "must_match": true,
+      "ok": true
+     },
+     {
+      "cite": "v0.10.0:src/init.cpp:747",
+      "pattern": "nMaxDatacarrierBytes = GetArg\\(\"-datacarriersize\"",
+      "must_match": true,
+      "ok": true
+     },
+     {
+      "cite": "v0.10.0:src/script/standard.cpp:146",
+      "pattern": "vch1.size\\(\\) > nMaxDatacarrierBytes",
+      "must_match": true,
+      "ok": true
+     },
+     {
+      "cite": "v0.10.0:src/main.cpp:705",
+      "pattern": "reason = \"multi-op-return\"",
+      "must_match": true,
+      "ok": true
+     },
+     {
+      "cite": "v0.9.5:src/init.cpp (absent)",
+      "pattern": "datacarriersize",
+      "must_match": false,
+      "ok": true
+     },
+     {
+      "cite": "v0.9.5:src/script.cpp:1379",
+      "pattern": "vch1.size\\(\\) > MAX_OP_RETURN_RELAY",
+      "must_match": true,
+      "ok": true
+     },
+     {
+      "cite": "v0.11.0:src/script/standard.h:28",
+      "pattern": "MAX_OP_RETURN_RELAY = 80",
+      "must_match": true,
+      "ok": true
+     }
+    ],
+    "evidence_ok": true
+   },
+   "core_dates": {
+    "primary_first_release_incl_backports": {
+     "release": "v0.11.0",
+     "date": "2015-07-10"
+    },
+    "merge": {
+     "commit": "fcf646c9b08e",
+     "date": "2015-02-03"
+    },
+    "major_release": {
+     "release": "v0.11.0",
+     "date": "2015-07-10"
+    }
+   },
+   "verified": true
+  },
+  {
+   "id": "R10_ZERO_FEE_PARENT_1P1C",
+   "category": "protocol_safety",
+   "pr": 28970,
+   "change": "opportunistic one-parent-one-child package relay: a parent below the minimum relay feerate can enter the mempool together with a child that pays for it",
+   "predicate": "a tx paying 0 fee whose output is spent by a fee-paying child in the same block",
+   "observable": true,
+   "merge_commit": "d813ba1bc4b4da3ad1f3812b61ff125d1d664625",
+   "merge_date": "2024-04-30",
+   "merge_subject": "Merge bitcoin/bitcoin#28970: p2p: opportunistically accept 1-parent-1-child packages",
+   "first_release": "v28.0",
+   "first_release_date": "2024-10-01",
+   "backported_to": [],
+   "previous_release_checked": "v27.0",
+   "code_checks": [
+    {
+     "pattern": "1p1c|Find1P1CPackage|package_to_validate",
+     "file": "src/net_processing.cpp",
+     "true_at_release": true,
+     "true_at_previous": false,
+     "ok": true
+    }
+   ],
+   "setting_or_code": {
+    "class": "code_pattern_settable",
+    "why": "1p1c package relay is new code (v28.0), but a zero-fee parent was admissible to a v27 miner's own mempool with -minrelaytxfee=0 -blockmintxfee=0 (its peers would not relay it)",
+    "evidence": [
+     {
+      "cite": "v27.0:src/net_processing.cpp (absent)",
+      "pattern": "Find1P1CPackage",
+      "must_match": false,
+      "ok": true
+     },
+     {
+      "cite": "v28.0:src/net_processing.cpp:630,3359,4604,4719",
+      "pattern": "Find1P1CPackage",
+      "must_match": true,
+      "ok": true
+     },
+     {
+      "cite": "v27.0:src/node/mempool_args.cpp:58,59,63",
+      "pattern": "\"-minrelaytxfee\"",
+      "must_match": true,
+      "ok": true
+     },
+     {
+      "cite": "v27.0:src/validation.cpp:683,882",
+      "pattern": "min relay fee not met",
+      "must_match": true,
+      "ok": true
+     },
+     {
+      "cite": "v27.0:src/node/miner.cpp:79",
+      "pattern": "\"-blockmintxfee\"",
+      "must_match": true,
+      "ok": true
+     }
+    ],
+    "evidence_ok": true
+   },
+   "core_dates": {
+    "primary_first_release_incl_backports": {
+     "release": "v28.0",
+     "date": "2024-10-01"
+    },
+    "merge": {
+     "commit": "d813ba1bc4b4",
+     "date": "2024-04-30"
+    },
+    "major_release": {
+     "release": "v28.0",
+     "date": "2024-10-01"
+    }
+   },
+   "verified": true
+  }
+ ],
+ "all_verified": true
+}

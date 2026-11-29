@@ -1,0 +1,6 @@
+\section{Conclusion}\label{sec:conclusion}
+
+We dated each of the 2024--2026 changes to Bitcoin's mempool policy at three points: Core's release, half the hashrate and half of reachable nodes. Who set the policy depended on whether a change needed only a setting and whether it paid. Pools cut the fee floor \SubOneDTFiftyAbs{} days before Core shipped it, because a setting allowed it and it paid. They took \TrucDTFiftyMonths{} to \PtaDTFiftyMonths{} months to mine the rules that protect Lightning exits, which needed new code and earned almost no fees, and the holdouts whose templates resemble AntPool's never did. On large \texttt{OP\_RETURN} outputs, pools split: neither the setting nor fees decided. Nodes came last on most rules. A rule written into Core is in force for users only once the pools that build most templates run software that has it.
+
+\section*{Data and Code Availability}
+The code, every aggregate behind the numbers in this paper and the per-pool adoption dates (\nolinkurl{data/pool_adoption_dates.csv}) are at \url{https://github.com/bitcoindatalabs/mempool-policy-adoption}. Pool attribution is \texttt{mining-pools-data} at commit \texttt{\PoolsRepoCommit{}}; node data are KIT's Bitcoin monitor snapshots (CC BY 4.0) \cite{kit2026dsnmonitor}.

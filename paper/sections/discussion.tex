@@ -1,0 +1,30 @@
+\section{Discussion}\label{sec:discussion}
+
+\subsection{Who Sets Bitcoin's Mempool Policy?}
+Core writes the defaults, but pools decide when a rule takes effect. Where a change needed only a setting and brought fees, pools set the policy before Core shipped it and before nodes relayed it. Where a change needed new code and brought almost no fees, Core's release started a clock that ran \TrucDTFiftyMonths{} to \PtaDTFiftyMonths{} months, and the template software of a few large pools set its pace. Where a change was contested, neither a setting nor money decided. Two pools that already mined transactions the public network did not relay moved early, most waited for Core, and a large group never moved.
+
+The fee measurements sharpen what ``pays'' means. The fee floor paid modestly, \FeeSubOnePct{}\% of adopters' fee income and \FeeSubOneRevPct{}\% of their revenue, but it cost nothing to switch on. The safety rules earned pools almost no fees, so no pool had a fee reason to upgrade early; they reached each pool with its next upgrade. For \texttt{OP\_RETURN}, neither side faced a fee penalty: pools that held back lost nothing and pools that adopted gained little, which is why we read the choice as a stance rather than a revenue decision.
+
+The test we set before the analysis failed: a setting alone did not let most pools move first. The account we give of the contested case, that pools with their own transaction intake move early, came after we saw the data. It is a hypothesis that fits two pools in 2024--2025 and one in 2015, not a finding.
+
+Nodes did not hold miners back. On \NodeRulesMinersFirst{} of the \NodeRulesWave{} rules with their own node defaults, pools mined a rule before most nodes relayed it, so relay by a minority of nodes, or direct submission, appears to have been enough to reach the pools that wanted the transactions. The reverse held for large \texttt{OP\_RETURN} outputs: most nodes filtered them, and pools with most of the hashrate mined them anyway.
+
+\subsection{What It Means}
+\paragraph*{For Lightning and wallet developers} A Core release date is not a deployment date. Zero-fee exits that rely on P2A anchors could reach less than half the hashrate until May 2026, \PtaDTFiftyMonths{} months after \texttt{v28.0}, and \PtaAdoptedEndPct{}\% at the end of our window \cite{kumar2026forceclosecosts}. The number to watch is the share of hashrate that mines a pattern, and it moves when a few large pools upgrade.
+
+\paragraph*{For Core maintainers} A change that pools can make with a setting reached most of them in weeks, before the release that carried it. A change that needs new code reaches pools only as fast as they adopt new releases, and several pools had not adopted \texttt{v28.0}'s rules two years after it shipped.
+
+\paragraph*{For the \texttt{OP\_RETURN} debate} Node defaults did not predict what was mined in either direction. Pools mined sub-1~sat/vB transactions that no default relayed, and mined large \texttt{OP\_RETURN} outputs while most nodes filtered them. What reached blocks depended on which pools would mine a transaction and whether it could reach them.
+
+\paragraph*{Beyond pools} Systems that let miners build their own templates---DATUM, Stratum V2 job declaration and P2Pool v2 \cite{hughes2024datum,sv2jdspec,p2poolv2repo}---would move this choice from pool operators to individual miners. In our window they were too small to measure as separate adopters.
+
+\subsection{Limitations}\label{sec:limitations}
+\emph{Blocks show adoption, not refusal.} Our dates rest on comparing each pool with the others over the same blocks; a rule that almost no one used cannot be dated, and we do not date full replace-by-fee from blocks at all. Transactions a pool took privately look the same on chain as relayed ones, so early adoption by pools with their own intake mixes the two.
+
+\emph{A pool label is not always the template builder.} OCEAN's miners can build their own templates with DATUM \cite{hughes2024datum}, and OCEAN offered several template policies until 21 December 2025 \cite{ocean2025templates}, so its dates combine many builders' choices. Two blocks from the original P2Pool fall in our window and count among the unknown blocks. The AntPool group comes from public template comparisons \cite{b10c2024templates,b10c2026friends}, not from the pools' own infrastructure.
+
+\emph{Fees are gross.} Some users would have paid more in another form had a rule not existed, so a rule's fees bound a pool's gain from above. The \FeeWindowDays{}-day window is our choice; Table~\ref{tab:fees} also gives each rule's share since each pool's adoption and across all pools, and sub-1~sat/vB leads by more than ten times in every view.
+
+\emph{Nodes.} The node series counts the reachable clearnet nodes of one monitor (\NodeEndWithUa{} on the last day); nodes that do not accept connections, Tor-only nodes and pools' own nodes are invisible, and client versions are self-reported. A default is not a setting: an operator who lowered \texttt{-minrelaytxfee} by hand relayed sub-1~sat/vB transactions before any release did. On \NodeXcheckDates{} dates KIT reads new releases \NodeXcheckKitHighPp{} points higher than btcnodes.io \cite{btcnodes2026} and bitnod.es \cite{bitmex2026bitnodes}, mostly because of one group of nodes the others count and KIT does not; without it the gap is \NodeXcheckExKitHighPp{} points. Node dates may therefore run slightly early, which would shorten the gaps by which miners led.
+
+\emph{Testing.} We fixed the estimator and the setting test in an internal method note before running them, not in a public registry. The Poisson tests are not corrected for multiple comparisons; they rest on zero observed against hundreds or thousands expected.

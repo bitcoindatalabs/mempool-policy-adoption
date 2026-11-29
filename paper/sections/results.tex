@@ -1,0 +1,87 @@
+\section{Results}\label{sec:results}
+
+Who moved first differed from rule to rule. Table~\ref{tab:thesis} gives the three dates for every rule, Fig.~\ref{fig:curves} the hashrate curves, Fig.~\ref{fig:heatmap} each pool's date, and Table~\ref{tab:fees} what each rule paid.
+
+\begin{table*}[t]
+\centering
+\caption{Who Moved First. For each rule: Core's first release carrying it, the day half the hashrate mined it and half of reachable nodes relayed it by default (days from Core's release; negative means before), the hashrate share at the end of the window, and the share of fee income its transactions paid adopting pools in the \FeeWindowDays{} days from the hashrate $T_{50}$.}
+\label{tab:thesis}
+\resizebox{\textwidth}{!}{\input{tables/table_thesis}}
+\vspace{1mm}
+{\footnotesize $^{\ast}$A pool could mine the pattern with its own fee settings, but receiving it from peers needed new code. $^{\dagger}$Reached in \NodeSubOneVariantsTFifty{} of the \NodeVariants{} node variants for sub-1~sat/vB and in \NodeOpRetOneVariantsTFifty{} for \texttt{OP\_RETURN}; the node data run to \NodeDataEndDate{}, \NodeDaysPastBlocks{} days past the last block. We did not map 2015 releases to rules, so the 2015 rule has no node date.}
+\end{table*}
+
+\subsection{Fee Floor: Miners Moved First}\label{sec:res-subone}
+Pools cut the fee floor before Core shipped the change and before any node relayed it. Half the hashrate mined sub-1~sat/vB transactions on \SubOneTFiftyDate{}, \SubOneDTFiftyAbs{} days before \SubOneCoreRelease{} carried the lower floor (Fig.~\ref{fig:curves}a). No release relayed such transactions by default on that day; the share of nodes that did was \NodeSubOneAtHashPct{}\% on the last snapshot before it. Nodes reached half only on \NodeSubOneTFiftyDate{}, \NodeSubOneDHashAbs{} days after miners.
+
+The change needed only two settings, and it paid. In the \FeeWindowDays{} days after half the hashrate adopted, sub-1~sat/vB transactions brought adopters \FeeSubOnePct{}\% of their fee income, or \FeeSubOneSatBlock{} satoshis per block (Table~\ref{tab:fees}). Against the block subsidy this is small, \FeeSubOneRevPct{}\% of total revenue. It is still more than \FeeSubOneTimesNext{} times the share any other rule paid.
+
+Three pools went first: SpiderPool, MARA Pool and F2Pool, all more than two months before Core's release (Fig.~\ref{fig:heatmap}). Most pools followed in mid-July 2025. The largest pools to adopt after the release were OCEAN and ViaBTC. Of the \SubOneNeverPools{} pools that never adopted, the largest was \SubOneNeverLargestPool{}, with \SubOneNeverLargestBlocks{} blocks; none of them mined a block after \SubOneNeverLastDate{}, which is why the curve ends at \SubOneAdoptedEndPct{}\%. F2Pool lowered its floor in steps. Until mid-August it mined \ValFtwoHalfTxs{} childless transactions between 0.5 and 1~sat/vB and only \ValFtwoHalfOutlierTxs{} below 0.5. It then stepped down to \ValFtwoQuarterMinRate{}~sat/vB on \ValFtwoQuarterDate{} and to 0.1~sat/vB on \ValFtwoPointOneDate{}.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_adoption_curves.pdf}
+\caption{Share of hashrate that had adopted each rule, blocks \WindowStartHeight{} to \WindowEndHeight{}. (a) The fee floor: pools moved before Core's \SubOneCoreRelease{}. (b) The Lightning safety rules: half the hashrate came \TrucDTFiftyMonths{} to \PtaDTFiftyMonths{} months after Core's releases. (c) \texttt{OP\_RETURN}: the setting form and the code form moved together.}
+\label{fig:curves}
+\end{figure*}
+
+\subsection{Lightning Safety Rules: Core First, Miners Months Later}\label{sec:res-code}
+The four rules that protect Lightning exits reached half the hashrate \TrucDTFiftyMonths{} to \PtaDTFiftyMonths{} months after Core shipped them (Fig.~\ref{fig:curves}b). TRUC crossed on \TrucTFiftyDate{}, \TrucDTFiftyAbs{} days after \TrucCoreRelease{}, and 1p1c packages on \OnePcTFiftyDate{}. Ephemeral dust and P2A anchor spends crossed together on \PtaTFiftyDate{}, \EphDustDTFiftyAbs{} and \PtaDTFiftyAbs{} days after their releases. None of the four paid: their transactions brought adopters at most \FeeCodeMaxPct{}\% of fee income (Table~\ref{tab:fees}).
+
+The curves move in steps because they wait on a few large pools. Foundry USA, the largest pool in the window, switched on TRUC and 1p1c in early June 2025 but ephemeral dust and P2A spends only on \PtaFoundryDate{}, and each switch moved the network curve. MARA Pool adopted TRUC on \TrucMaraDate{} and P2A spends on \PtaMaraDate{}, well before most pools. All four rules stopped at \TrucAdoptedEndPct{}\% of hashrate, because \FriendsNeverCode{} pools whose block templates resemble AntPool's never adopted them (Section~\ref{sec:templates}).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_pool_heatmap.pdf}
+\caption{Each pool's adoption date for each rule, in days from Core's first release carrying it, for the \NPoolsCurves{} pools with at least \MinBlocksPool{} blocks, ordered by blocks mined in the window.}
+\label{fig:heatmap}
+\end{figure*}
+
+\subsection{Data Carrier: Contested, and the Setting Test Fails}\label{sec:res-d2}
+Large \texttt{OP\_RETURN} outputs were contested, and our test of whether settings let pools lead fails on them. On \texttt{v30.0}'s release day, the form that needed only a setting and the form that needed new code each had \DTwoShareOnePct{}\% of hashrate (Fig.~\ref{fig:curves}c). By the decision rule we set before running the test, the hypothesis is \DTwoVerdict{}. The verdict holds in \DTwoGridNotSupported{} of the \DTwoGridCells{} grid cells, and in each cell that disagrees the difference is one pool. Both forms reached half the hashrate in May 2026, \OpRetOneDTFiftyAbs{} and \OpRetManyDTFiftyAbs{} days after release, and \OpRetOneAdoptedEndPct{}\% and \OpRetManyAdoptedEndPct{}\% by the end of the window.
+
+Fees did not decide it either way. In the \FeeWindowDays{} days after half the hashrate adopted, large single outputs paid adopters \FeeOpRetOnePct{}\% of fee income and multi-output transactions \FeeOpRetManyPct{}\%, so pools that held back gave up almost nothing (Table~\ref{tab:fees}).
+
+One pattern, seen only after the test, separates the two early movers: both already mined transactions the public network did not relay. Before \texttt{v30.0}, only F2Pool and MARA Pool, which sells direct submission through Slipstream \cite{mara2024slipstream}, mined either form in volume (Fig.~\ref{fig:opreturn}). From \PreVThirtyFirstDate{} to the release they mined \PreVThirtyOneTxsDirect{} large single outputs and \PreVThirtyManyTxsDirect{} multi-output transactions. In our main window, from \WindowStartDate{} to the release, such transactions made up \FeePreVthirtyDirectPct{}\% of their fee income. F2Pool did the same in 2015 (Section~\ref{sec:res-2015}). SpiderPool followed within weeks of the release and Foundry USA and ViaBTC in May 2026, while AntPool mined neither form. Braiins Pool alone followed the setting line: from \OpRetOneBraiinsDate{} it mined large single outputs but never several in one transaction.
+
+On-chain use followed pool adoption rather than the release: orangesurf found no rise in nonstandard \texttt{OP\_RETURN} use after \texttt{v30.0} \cite{orangesurf2026opreturnreport}, and our counts agree, with a median of \OrepAfterVthirtyMedianTxs{} such transactions a month from \OrepAfterVthirtyFirstMonth{} to \OrepAfterVthirtyLastMonth{}. After half the hashrate adopted in May 2026, the median rose to \OrepAfterTfiftyMedianTxs{} a month, with \OrepAfterTfiftyMaxTxs{} in \OrepAfterTfiftyMaxMonth{}.
+
+Nodes held out longer than pools. When half the hashrate mined large outputs, \NodeNotRelayOpRetAtHashPct{}\% of reachable nodes did not relay them by default, and \NodeKnotsAtOpRetHashPct{}\% ran Knots, which never does. On \NodeDataEndDate{}, \NodeNotRelayOpRetEndPct{}\% still did not. Filtering by most nodes did not stop these outputs from reaching pools that would mine them.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig4_opreturn_pre_post_v30.pdf}
+\caption{Blocks each month carrying a large single \texttt{OP\_RETURN} output (left) or several \texttt{OP\_RETURN} outputs in one transaction (right), by pool. Before \texttt{v30.0} (\VThirtyDate{}) only F2Pool and MARA Pool mined either form in volume.}
+\label{fig:opreturn}
+\end{figure*}
+
+\subsection{Nodes Moved Last on Most Rules}\label{sec:res-nodes}
+On \NodeRulesMinersFirst{} of the \NodeRulesWave{} rules with their own node defaults (the two \texttt{OP\_RETURN} forms share one), half the hashrate mined the rule before half of reachable nodes relayed it by default (Fig.~\ref{fig:nodes}). On the day the hashrate crossed, between \NodeMinersFirstShareMinPct{}\% (sub-1~sat/vB) and \NodeMinersFirstShareMaxPct{}\% (TRUC) of nodes relayed the rule. Miners led by \NodeSubOneDHashAbs{} days on sub-1~sat/vB, \NodeOpRetOneDHashAbs{} on large \texttt{OP\_RETURN} outputs and \NodeOnePcDHashAbs{} on 1p1c packages, which Knots does not relay with zero-fee parents by default. The leads were shorter on ephemeral dust, \NodeEphDustDHashAbs{} days, and on TRUC, \NodeTrucDHashAbs{}. P2A spends are the exception: nodes passed half \NodePtaDHashAbs{} days before miners, because \texttt{v28.0} relays them and most nodes ran it long before Foundry mined them.
+
+Nodes also show what blocks cannot: the full-RBF default. Nodes whose release replaces transactions without an opt-in signal passed half on \NodeFullRbfTFiftyDate{}, \NodeFullRbfDCore{} days after \texttt{v28.0}. The service bit that advertises full-RBF is a poor proxy for it: at its peak \NodeBitTwentySixMax{} nodes set it, \NodeBitTwentySixMaxKnotsPct{}\% of them Knots, and Knots stopped setting it in October 2025. At Taproot's activation, \NodeTaprootAtActivationPct{}\% of nodes already relayed its spends, and pools mined them from the first day.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig6_nodes_vs_hashrate.pdf}
+\caption{Share of reachable clearnet nodes whose release relays each rule by default (black; gray with large host groups), beside the hashrate curves of Fig.~\ref{fig:curves} (blue). Dashed lines mark Core's first release carrying the rule; markers show each $T_{50}$. Panel (b) adds Knots' share of nodes; panel (g) the share announcing the full-RBF service bit, and has no hashrate curve because blocks cannot show the full-RBF default. In panel (h) the hashrate curve covers blocks \TaprootWindowStart{} to \TaprootWindowEnd{}. Node data: KIT \cite{kit2026dsnmonitor}, to \NodeDataEndDate{}; gaps are days without a snapshot.}
+\label{fig:nodes}
+\end{figure*}
+
+\subsection{Out of Sample: the 2015 \texttt{OP\_RETURN} Change}\label{sec:res-2015}
+The 2015 change repeats the data-carrier pattern. Core \texttt{v0.10.0} added the \texttt{-datacarriersize} setting on \FifteenSettingDate{}, and \texttt{v0.11.0} raised the default limit to 80~bytes on \FifteenDefaultDate{}. While only the setting existed, the whole network mined \FifteenOptionTxs{} transactions that needed it. Adoption came with the new default: half the hashrate on \FifteenTFiftyDate{}, \FifteenDTFiftyAbs{} days after \texttt{v0.11.0} (Fig.~\ref{fig:r9}). F2Pool again moved early: it mined \FifteenOptionFTwoTxs{} of those transactions, and the share of its blocks carrying them was \FifteenFTwoPeerRatio{} times the other pools' share.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig5_r9_2015.pdf}
+\caption{The 2015 \texttt{OP\_RETURN} change (41--80 bytes). The setting arrived with \texttt{v0.10.0} (\FifteenSettingDate{}); adoption waited for the new default in \texttt{v0.11.0} (\FifteenDefaultDate{}).}
+\label{fig:r9}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{What Each Rule Paid: Fees From Its Transactions as a Share of Adopting Pools' Fee Income and Total Revenue}
+\label{tab:fees}
+\resizebox{\columnwidth}{!}{\input{tables/table_fees}}
+\vspace{1mm}
+{\footnotesize Gross fees; for zero-fee parents, the paying child's fee. Revenue includes the \FeeSubsidyBtc{}~BTC subsidy.}
+\end{table}

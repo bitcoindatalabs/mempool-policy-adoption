@@ -1,0 +1,60 @@
+\pdfoutput=1
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage[hyphens]{url}
+\usepackage{hyperref}
+
+\input{numbers}
+
+\newcommand{\PaperTitle}{Who Sets Bitcoin's Mempool Policy?}
+\newcommand{\PaperSubtitle}{Evidence from Blocks and Node Snapshots, 2024--2026}
+
+\hypersetup{pdftitle={\PaperTitle{} \PaperSubtitle}, pdfauthor={Saurabh Kumar}}
+
+\begin{document}
+
+\title{\PaperTitle\\
+{\LARGE \PaperSubtitle}}
+
+\author{
+\IEEEauthorblockN{Saurabh Kumar}
+\IEEEauthorblockA{Bitcoin Data Labs\\
+sorukumar@bitcoindatalabs.org}
+}
+
+\maketitle
+\thispagestyle{plain}
+\pagestyle{plain}
+
+\begin{abstract}
+\input{sections/abstract}
+\end{abstract}
+
+\begin{IEEEkeywords}
+Bitcoin, mempool policy, transaction relay, mining pools, block templates, Lightning Network, software adoption,
+open-source software, measurement
+\end{IEEEkeywords}
+
+\input{sections/introduction}
+\input{sections/background}
+\input{sections/data}
+\input{sections/methods}
+\input{sections/results}
+\input{sections/templates}
+\input{sections/discussion}
+\input{sections/conclusion}
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\appendices
+\input{sections/appendix}
+
+\end{document}

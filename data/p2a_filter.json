@@ -1,0 +1,110 @@
+{
+ "window": [
+  850000,
+  974394
+ ],
+ "filter": "drop a P2A spend if its P2A parent or the spending tx carries an OP_RETURN starting 6a5d (a Runes runestone); in this window these are the Alkanes DIESEL-mint chains",
+ "p2a_outputs": 6820531,
+ "p2a_outputs_spent": 6820531,
+ "p2a_outputs_in_runestone_txs": 6815634,
+ "totals": {
+  "r3_all": {
+   "spend_txs": 6820347,
+   "blocks_with_any": 12107
+  },
+  "r3_l2": {
+   "spend_txs": 4871,
+   "blocks_with_any": 1564
+  },
+  "r3_l2_truc0": {
+   "spend_txs": 4587,
+   "blocks_with_any": 1323
+  },
+  "r3_runes": {
+   "spend_txs": 6815476,
+   "blocks_with_any": 11521
+  }
+ },
+ "check_vs_scan": {
+  "blocks_differing": [
+   894162,
+   900909,
+   920578
+  ],
+  "scan_total": 6820350,
+  "r3_all_total": 6820347
+ },
+ "r3_l2_by_month": {
+  "2024-10": 1,
+  "2024-12": 6,
+  "2025-01": 2,
+  "2025-02": 8,
+  "2025-03": 1,
+  "2025-04": 8,
+  "2025-05": 9,
+  "2025-06": 11,
+  "2025-07": 0,
+  "2025-08": 1,
+  "2025-09": 11,
+  "2025-10": 17,
+  "2025-11": 38,
+  "2025-12": 34,
+  "2026-01": 12,
+  "2026-02": 8,
+  "2026-03": 39,
+  "2026-04": 46,
+  "2026-05": 60,
+  "2026-06": 214,
+  "2026-07": 136,
+  "2026-08": 252,
+  "2026-09": 943,
+  "2026-10": 2978,
+  "2026-11": 36
+ },
+ "r3_runes_by_month": {
+  "2024-10": 0,
+  "2024-12": 0,
+  "2025-01": 0,
+  "2025-02": 0,
+  "2025-03": 0,
+  "2025-04": 1,
+  "2025-05": 0,
+  "2025-06": 1,
+  "2025-07": 1,
+  "2025-08": 0,
+  "2025-09": 0,
+  "2025-10": 0,
+  "2025-11": 0,
+  "2025-12": 0,
+  "2026-01": 0,
+  "2026-02": 0,
+  "2026-03": 0,
+  "2026-04": 0,
+  "2026-05": 487,
+  "2026-06": 4,
+  "2026-07": 1066053,
+  "2026-08": 2003990,
+  "2026-09": 2030591,
+  "2026-10": 1712543,
+  "2026-11": 1805
+ },
+ "r3_l2_by_pool": {
+  "foundryusa": 1333,
+  "f2pool": 1038,
+  "antpool": 735,
+  "viabtc": 629,
+  "spiderpool": 580,
+  "marapool": 391,
+  "braiinspool": 84,
+  "oceanxyz": 55,
+  "nicehash": 23,
+  "unknown": 1,
+  "innopolistech": 1,
+  "futurebitapollosolo": 1,
+  "braiinssolo": 0,
+  "miningdutch": 0,
+  "parasite": 0,
+  "publicpool": 0,
+  "solock": 0
+ }
+}

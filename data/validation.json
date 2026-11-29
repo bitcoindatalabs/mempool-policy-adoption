@@ -1,0 +1,930 @@
+{
+ "b10c_first_spends": {
+  "rows": [
+   {
+    "pool": "marapool",
+    "b10c_p2a": 867278,
+    "ours_p2a": 867278,
+    "b10c_eph_dust": 894455,
+    "ours_eph_dust": 894455
+   },
+   {
+    "pool": "viabtc",
+    "b10c_p2a": 883626,
+    "ours_p2a": 883626,
+    "b10c_eph_dust": 949140,
+    "ours_eph_dust": 949140
+   },
+   {
+    "pool": "foundryusa",
+    "b10c_p2a": 896194,
+    "ours_p2a": 896194,
+    "b10c_eph_dust": 949159,
+    "ours_eph_dust": 949159
+   },
+   {
+    "pool": "f2pool",
+    "b10c_p2a": 898061,
+    "ours_p2a": 898061,
+    "b10c_eph_dust": 901146,
+    "ours_eph_dust": 901146
+   },
+   {
+    "pool": "antpool",
+    "b10c_p2a": 900676,
+    "ours_p2a": 900676,
+    "b10c_eph_dust": 900676,
+    "ours_eph_dust": 900676
+   },
+   {
+    "pool": "spiderpool",
+    "b10c_p2a": 907615,
+    "ours_p2a": 907615,
+    "b10c_eph_dust": 913602,
+    "ours_eph_dust": 913602
+   },
+   {
+    "pool": "oceanxyz",
+    "b10c_p2a": 925458,
+    "ours_p2a": 925458,
+    "b10c_eph_dust": null,
+    "ours_eph_dust": 925458
+   },
+   {
+    "pool": "braiinspool",
+    "b10c_p2a": 956252,
+    "ours_p2a": 956252,
+    "b10c_eph_dust": 956252,
+    "ours_eph_dust": 956252
+   }
+  ],
+  "p2a_exact": 8,
+  "p2a_listed": 8,
+  "eph_dust_exact": 7,
+  "eph_dust_listed": 7,
+  "no_spend_pools": {
+   "luxor": {
+    "blocks": 3779,
+    "p2a_spend_blocks": 0,
+    "eph_dust_blocks": 0
+   },
+   "cloverpool": {
+    "blocks": 901,
+    "p2a_spend_blocks": 0,
+    "eph_dust_blocks": 0
+   },
+   "binancepool": {
+    "blocks": 2528,
+    "p2a_spend_blocks": 0,
+    "eph_dust_blocks": 0
+   },
+   "secpool": {
+    "blocks": 4486,
+    "p2a_spend_blocks": 0,
+    "eph_dust_blocks": 0
+   },
+   "miningsquared": {
+    "blocks": 382,
+    "p2a_spend_blocks": 0,
+    "eph_dust_blocks": 0
+   }
+  }
+ },
+ "mononaut_sub1_count": {
+  "published": {
+   "height": 915000,
+   "txs": 9002455,
+   "blocks": 4743
+  },
+  "ours_txs": 8906104,
+  "ours_blocks": 6152,
+  "ours_from": 850000,
+  "ratio_txs": 0.9893
+ },
+ "mononaut_sub1_hashrate": [
+  {
+   "date": "2025-07-15",
+   "published": 0.26,
+   "qualifier": "more than",
+   "height": 905699,
+   "pools_in_regime": [
+    "f2pool",
+    "luxor",
+    "marapool",
+    "spiderpool"
+   ],
+   "share_last_1008": 0.2629,
+   "share_last_4320": 0.2625
+  },
+  {
+   "date": "2025-07-27",
+   "published": 0.85,
+   "qualifier": "",
+   "height": 907438,
+   "pools_in_regime": [
+    "antpool",
+    "binancepool",
+    "braiinspool",
+    "cloverpool",
+    "f2pool",
+    "foundryusa",
+    "luxor",
+    "marapool",
+    "miningsquared",
+    "secpool",
+    "spiderpool",
+    "ultimuspool",
+    "whitepool"
+   ],
+   "share_last_1008": 0.8522,
+   "share_last_4320": 0.8266
+  }
+ ],
+ "towns_opreturn": {
+  "published": {
+   "h0": 915800,
+   "h1": 936000,
+   "multi": 61,
+   "total_gt83": 396
+  },
+  "ours_multi": 61,
+  "ours_single_gt83": 383,
+  "ours_either": 416
+ },
+ "b10c_first_p2tr": {
+  "published": 709635,
+  "ours": 709635,
+  "match": true
+ },
+ "f2pool_fee_floor_2025": {
+  "periods": {
+   "floor_05": {
+    "start": "2025-06-29",
+    "end": "2025-08-17",
+    "blocks": 798,
+    "strict_01_02": 1,
+    "strict_02_05": 0,
+    "strict_05_10": 18600,
+    "min_strict": 0.1
+   },
+   "step_025": {
+    "start": "2025-08-18",
+    "end": "2025-08-23",
+    "blocks": 82,
+    "strict_01_02": 0,
+    "strict_02_05": 7821,
+    "strict_05_10": 433,
+    "min_strict": 0.242857
+   },
+   "floor_01": {
+    "start": "2025-08-24",
+    "end": "2025-08-27",
+    "blocks": 50,
+    "strict_01_02": 3580,
+    "strict_02_05": 12446,
+    "strict_05_10": 200,
+    "min_strict": 0.100034
+   }
+  },
+  "pr33106_blocks": [
+   {
+    "height": 909413,
+    "date": "2025-08-10",
+    "strict_01_02": 0,
+    "strict_02_05": 0,
+    "strict_05_10": 33,
+    "min_strict": 0.5
+   },
+   {
+    "height": 909423,
+    "date": "2025-08-10",
+    "strict_01_02": 0,
+    "strict_02_05": 0,
+    "strict_05_10": 58,
+    "min_strict": 0.5
+   }
+  ],
+  "by_day": [
+   {
+    "date": "2025-06-27",
+    "blocks": 15,
+    "s01_02": 0,
+    "s02_05": 0,
+    "s05_10": 0,
+    "min_strict": NaN
+   },
+   {
+    "date": "2025-06-28",
+    "blocks": 12,
+    "s01_02": 0,
+    "s02_05": 0,
+    "s05_10": 0,
+    "min_strict": NaN
+   },
+   {
+    "date": "2025-06-29",
+    "blocks": 20,
+    "s01_02": 0,
+    "s02_05": 0,
+    "s05_10": 688,
+    "min_strict": 0.5025641025641026
+   },
+   {
+    "date": "2025-06-30",
+    "blocks": 9,
+    "s01_02": 0,
+    "s02_05": 0,
+    "s05_10": 16,
+    "min_strict": 0.5100036294347156
+   },
+   {
+    "date": "2025-07-01",
+    "blocks": 14,
+    "s01_02": 0,
+    "s02_05": 0,
+    "s05_10": 276,
+    "min_strict": 0.5794871794871795
+   },
+   {
+    "date": "2025-07-02",
+    "blocks": 23,
+    "s01_02": 0,
+    "s02_05": 0,
+    "s05_10": 503,
+    "min_strict": 0.6
+   },
+   {
+    "date": "2025-07-03",
+    "blocks": 17,
+    "s01_02": 0,
+    "s02_05": 0,
+    "s05_10": 551,
+    "min_strict": 0.6923076923076923
+   },
+   {
+    "date": "2025-07-04",
+    "blocks": 17,
+    "s01_02": 0,
+    "s02_05": 0,
+    "s05_10": 1196,
+    "min_strict": 0.5000591786010179
+   },
+   {
+    "date": "2025-07-05",
+    "blocks": 16,
+    "s01_02": 0,
+    "s02_05": 0,
+    "s05_10": 2099,
+    "min_strict": 0.5076142131979695
+   },
+   {
+    "date": "2025-07-06",
+    "blocks": 13,
+    "s01_02": 0,
+    "s02_05": 0,
+    "s05_10": 60,
+    "min_strict": 0.5
+   },
+   {
+    "date": "2025-07-07",
+    "blocks": 18,
+    "s01_02": 0,
+    "s02_05": 0,
+    "s05_10": 112,
+    "min_strict": 0.5196850393700787
+   },
+   {
+    "date": "2025-07-08",
+    "blocks": 16,
+    "s01_02": 0,
+    "s02_05": 0,
+    "s05_10": 35,
+    "min_strict": 0.5196850393700787
+   },
+   {
+    "date": "2025-07-09",
+    "blocks": 17,
+    "s01_02": 0,
+    "s02_05": 0,
+    "s05_10": 36,
+    "min_strict": 0.5412371134020618
+   },
+   {
+    "date": "2025-07-10",
+    "blocks": 15,
+    "s01_02": 0,
+    "s02_05": 0,
+    "s05_10": 150,
+    "min_strict": 0.5412371134020618
+   },
+   {
+    "date": "2025-07-11",
+    "blocks": 12,
+    "s01_02": 0,
+    "s02_05": 0,
+    "s05_10": 22,
+    "min_strict": 0.5373134328358209
+   },
+   {
+    "date": "2025-07-12",
+    "blocks": 18,
+    "s01_02": 0,
+    "s02_05": 0,
+    "s05_10": 353,
+    "min_strict": 0.5
+   },
+   {
+    "date": "2025-07-13",
+    "blocks": 15,
+    "s01_02": 0,
+    "s02_05": 0,
+    "s05_10": 422,
+    "min_strict": 0.5336538461538461
+   },
+   {
+    "date": "2025-07-14",
+    "blocks": 20,
+    "s01_02": 0,
+    "s02_05": 0,
+    "s05_10": 331,
+    "min_strict": 0.6082474226804123
+   },
+   {
+    "date": "2025-07-15",
+    "blocks": 19,
+    "s01_02": 1,
+    "s02_05": 0,
+    "s05_10": 1006,
+    "min_strict": 0.1
+   },
+   {
+    "date": "2025-07-16",
+    "blocks": 13,
+    "s01_02": 0,
+    "s02_05": 0,
+    "s05_10": 774,
+    "min_strict": 0.5670103092783505
+   },
+   {
+    "date": "2025-07-17",
+    "blocks": 13,
+    "s01_02": 0,
+    "s02_05": 0,
+    "s05_10": 317,
+    "min_strict": 0.5357142857142857
+   },
+   {
+    "date": "2025-07-18",
+    "blocks": 13,
+    "s01_02": 0,
+    "s02_05": 0,
+    "s05_10": 527,
+    "min_strict": 0.5050505050505051
+   },
+   {
+    "date": "2025-07-19",
+    "blocks": 16,
+    "s01_02": 0,
+    "s02_05": 0,
+    "s05_10": 72,
+    "min_strict": 0.5070927465463424
+   },
+   {
+    "date": "2025-07-20",
+    "blocks": 11,
+    "s01_02": 0,
+    "s02_05": 0,
+    "s05_10": 87,
+    "min_strict": 0.5
+   },
+   {
+    "date": "2025-07-21",
+    "blocks": 20,
+    "s01_02": 0,
+    "s02_05": 0,
+    "s05_10": 158,
+    "min_strict": 0.5
+   },
+   {
+    "date": "2025-07-22",
+    "blocks": 19,
+    "s01_02": 0,
+    "s02_05": 0,
+    "s05_10": 733,
+    "min_strict": 0.5
+   },
+   {
+    "date": "2025-07-23",
+    "blocks": 15,
+    "s01_02": 0,
+    "s02_05": 0,
+    "s05_10": 108,
+    "min_strict": 0.5
+   },
+   {
+    "date": "2025-07-24",
+    "blocks": 12,
+    "s01_02": 0,
+    "s02_05": 0,
+    "s05_10": 304,
+    "min_strict": 0.5
+   },
+   {
+    "date": "2025-07-25",
+    "blocks": 17,
+    "s01_02": 0,
+    "s02_05": 0,
+    "s05_10": 650,
+    "min_strict": 0.5012531328320802
+   },
+   {
+    "date": "2025-07-26",
+    "blocks": 6,
+    "s01_02": 0,
+    "s02_05": 0,
+    "s05_10": 99,
+    "min_strict": 0.6224489795918368
+   },
+   {
+    "date": "2025-07-27",
+    "blocks": 22,
+    "s01_02": 0,
+    "s02_05": 0,
+    "s05_10": 843,
+    "min_strict": 0.5
+   },
+   {
+    "date": "2025-07-28",
+    "blocks": 19,
+    "s01_02": 0,
+    "s02_05": 0,
+    "s05_10": 827,
+    "min_strict": 0.5612244897959183
+   },
+   {
+    "date": "2025-07-29",
+    "blocks": 14,
+    "s01_02": 0,
+    "s02_05": 0,
+    "s05_10": 0,
+    "min_strict": NaN
+   },
+   {
+    "date": "2025-07-30",
+    "blocks": 18,
+    "s01_02": 0,
+    "s02_05": 0,
+    "s05_10": 421,
+    "min_strict": 0.5408163265306123
+   },
+   {
+    "date": "2025-07-31",
+    "blocks": 17,
+    "s01_02": 0,
+    "s02_05": 0,
+    "s05_10": 217,
+    "min_strict": 0.5
+   },
+   {
+    "date": "2025-08-01",
+    "blocks": 18,
+    "s01_02": 0,
+    "s02_05": 0,
+    "s05_10": 126,
+    "min_strict": 0.5
+   },
+   {
+    "date": "2025-08-02",
+    "blocks": 10,
+    "s01_02": 0,
+    "s02_05": 0,
+    "s05_10": 105,
+    "min_strict": 0.5106382978723404
+   },
+   {
+    "date": "2025-08-03",
+    "blocks": 13,
+    "s01_02": 0,
+    "s02_05": 0,
+    "s05_10": 91,
+    "min_strict": 0.5000417815659731
+   },
+   {
+    "date": "2025-08-04",
+    "blocks": 18,
+    "s01_02": 0,
+    "s02_05": 0,
+    "s05_10": 34,
+    "min_strict": 0.5098039215686274
+   },
+   {
+    "date": "2025-08-05",
+    "blocks": 14,
+    "s01_02": 0,
+    "s02_05": 0,
+    "s05_10": 458,
+    "min_strict": 0.5
+   },
+   {
+    "date": "2025-08-06",
+    "blocks": 18,
+    "s01_02": 0,
+    "s02_05": 0,
+    "s05_10": 15,
+    "min_strict": 0.5
+   },
+   {
+    "date": "2025-08-07",
+    "blocks": 19,
+    "s01_02": 0,
+    "s02_05": 0,
+    "s05_10": 98,
+    "min_strict": 0.5
+   },
+   {
+    "date": "2025-08-08",
+    "blocks": 15,
+    "s01_02": 0,
+    "s02_05": 0,
+    "s05_10": 23,
+    "min_strict": 0.5163398692810458
+   },
+   {
+    "date": "2025-08-09",
+    "blocks": 15,
+    "s01_02": 0,
+    "s02_05": 0,
+    "s05_10": 293,
+    "min_strict": 0.5
+   },
+   {
+    "date": "2025-08-10",
+    "blocks": 21,
+    "s01_02": 0,
+    "s02_05": 0,
+    "s05_10": 1678,
+    "min_strict": 0.5
+   },
+   {
+    "date": "2025-08-11",
+    "blocks": 24,
+    "s01_02": 0,
+    "s02_05": 0,
+    "s05_10": 1256,
+    "min_strict": 0.5
+   },
+   {
+    "date": "2025-08-12",
+    "blocks": 17,
+    "s01_02": 0,
+    "s02_05": 0,
+    "s05_10": 61,
+    "min_strict": 0.5
+   },
+   {
+    "date": "2025-08-13",
+    "blocks": 13,
+    "s01_02": 0,
+    "s02_05": 0,
+    "s05_10": 41,
+    "min_strict": 0.5
+   },
+   {
+    "date": "2025-08-14",
+    "blocks": 16,
+    "s01_02": 0,
+    "s02_05": 0,
+    "s05_10": 149,
+    "min_strict": 0.5
+   },
+   {
+    "date": "2025-08-15",
+    "blocks": 15,
+    "s01_02": 0,
+    "s02_05": 0,
+    "s05_10": 87,
+    "min_strict": 0.5
+   },
+   {
+    "date": "2025-08-16",
+    "blocks": 13,
+    "s01_02": 0,
+    "s02_05": 0,
+    "s05_10": 29,
+    "min_strict": 0.5
+   },
+   {
+    "date": "2025-08-17",
+    "blocks": 15,
+    "s01_02": 0,
+    "s02_05": 0,
+    "s05_10": 63,
+    "min_strict": 0.5
+   },
+   {
+    "date": "2025-08-18",
+    "blocks": 9,
+    "s01_02": 0,
+    "s02_05": 221,
+    "s05_10": 20,
+    "min_strict": 0.26222222222222225
+   },
+   {
+    "date": "2025-08-19",
+    "blocks": 21,
+    "s01_02": 0,
+    "s02_05": 685,
+    "s05_10": 93,
+    "min_strict": 0.24285714285714285
+   },
+   {
+    "date": "2025-08-20",
+    "blocks": 10,
+    "s01_02": 0,
+    "s02_05": 328,
+    "s05_10": 65,
+    "min_strict": 0.25
+   },
+   {
+    "date": "2025-08-21",
+    "blocks": 17,
+    "s01_02": 0,
+    "s02_05": 3984,
+    "s05_10": 44,
+    "min_strict": 0.26222222222222225
+   },
+   {
+    "date": "2025-08-22",
+    "blocks": 14,
+    "s01_02": 0,
+    "s02_05": 1208,
+    "s05_10": 171,
+    "min_strict": 0.2753623188405797
+   },
+   {
+    "date": "2025-08-23",
+    "blocks": 11,
+    "s01_02": 0,
+    "s02_05": 1395,
+    "s05_10": 40,
+    "min_strict": 0.27403846153846156
+   },
+   {
+    "date": "2025-08-24",
+    "blocks": 13,
+    "s01_02": 43,
+    "s02_05": 10494,
+    "s05_10": 40,
+    "min_strict": 0.10003351206434316
+   },
+   {
+    "date": "2025-08-25",
+    "blocks": 14,
+    "s01_02": 150,
+    "s02_05": 1466,
+    "s05_10": 23,
+    "min_strict": 0.16312056737588654
+   },
+   {
+    "date": "2025-08-26",
+    "blocks": 11,
+    "s01_02": 829,
+    "s02_05": 227,
+    "s05_10": 105,
+    "min_strict": 0.1349206349206349
+   },
+   {
+    "date": "2025-08-27",
+    "blocks": 12,
+    "s01_02": 2558,
+    "s02_05": 259,
+    "s05_10": 32,
+    "min_strict": 0.15
+   }
+  ]
+ },
+ "issue_101_reconciliation": {
+  "window": [
+   "2025-11-17",
+   "2026-02-02"
+  ],
+  "pools": {
+   "foundryusa": {
+    "R1_TRUC_V3": {
+     "regime": "2025-06-03",
+     "carrying_blocks": 9043
+    },
+    "R10_ZERO_FEE_PARENT_1P1C": {
+     "regime": "2025-06-07",
+     "carrying_blocks": 2741
+    },
+    "R4_EPHEMERAL_DUST": {
+     "regime": "2026-05-30",
+     "carrying_blocks": 348
+    },
+    "R3_P2A_SPEND": {
+     "regime": "2026-05-30",
+     "carrying_blocks": 436
+    }
+   },
+   "antpool": {
+    "R1_TRUC_V3": {
+     "regime": "2025-06-04",
+     "carrying_blocks": 3094
+    },
+    "R10_ZERO_FEE_PARENT_1P1C": {
+     "regime": "2025-06-13",
+     "carrying_blocks": 973
+    },
+    "R4_EPHEMERAL_DUST": {
+     "regime": "2025-06-13",
+     "carrying_blocks": 249
+    },
+    "R3_P2A_SPEND": {
+     "regime": "2025-06-13",
+     "carrying_blocks": 229
+    }
+   },
+   "f2pool": {
+    "R1_TRUC_V3": {
+     "regime": "2025-06-02",
+     "carrying_blocks": 3785
+    },
+    "R10_ZERO_FEE_PARENT_1P1C": {
+     "regime": "2025-06-14",
+     "carrying_blocks": 1312
+    },
+    "R4_EPHEMERAL_DUST": {
+     "regime": "2025-06-14",
+     "carrying_blocks": 292
+    },
+    "R3_P2A_SPEND": {
+     "regime": "2025-06-14",
+     "carrying_blocks": 300
+    }
+   },
+   "braiinspool": {
+    "R1_TRUC_V3": {
+     "regime": "2026-06-30",
+     "carrying_blocks": 262
+    },
+    "R10_ZERO_FEE_PARENT_1P1C": {
+     "regime": "2026-07-01",
+     "carrying_blocks": 84
+    },
+    "R4_EPHEMERAL_DUST": {
+     "regime": "2026-07-01",
+     "carrying_blocks": 21
+    },
+    "R3_P2A_SPEND": {
+     "regime": "2026-07-01",
+     "carrying_blocks": 21
+    }
+   },
+   "whitepool": {
+    "R1_TRUC_V3": {
+     "regime": null,
+     "carrying_blocks": 1
+    },
+    "R10_ZERO_FEE_PARENT_1P1C": {
+     "regime": null,
+     "carrying_blocks": 0
+    },
+    "R4_EPHEMERAL_DUST": {
+     "regime": null,
+     "carrying_blocks": 0
+    },
+    "R3_P2A_SPEND": {
+     "regime": null,
+     "carrying_blocks": 0
+    }
+   },
+   "secpool": {
+    "R1_TRUC_V3": {
+     "regime": null,
+     "carrying_blocks": 0
+    },
+    "R10_ZERO_FEE_PARENT_1P1C": {
+     "regime": null,
+     "carrying_blocks": 0
+    },
+    "R4_EPHEMERAL_DUST": {
+     "regime": null,
+     "carrying_blocks": 0
+    },
+    "R3_P2A_SPEND": {
+     "regime": null,
+     "carrying_blocks": 0
+    }
+   },
+   "sbicrypto": {
+    "R1_TRUC_V3": {
+     "regime": "2025-07-19",
+     "carrying_blocks": 377
+    },
+    "R10_ZERO_FEE_PARENT_1P1C": {
+     "regime": "2025-07-19",
+     "carrying_blocks": 100
+    },
+    "R4_EPHEMERAL_DUST": {
+     "regime": null,
+     "carrying_blocks": 0
+    },
+    "R3_P2A_SPEND": {
+     "regime": null,
+     "carrying_blocks": 0
+    }
+   },
+   "binancepool": {
+    "R1_TRUC_V3": {
+     "regime": null,
+     "carrying_blocks": 0
+    },
+    "R10_ZERO_FEE_PARENT_1P1C": {
+     "regime": null,
+     "carrying_blocks": 0
+    },
+    "R4_EPHEMERAL_DUST": {
+     "regime": null,
+     "carrying_blocks": 0
+    },
+    "R3_P2A_SPEND": {
+     "regime": null,
+     "carrying_blocks": 0
+    }
+   },
+   "viabtc": {
+    "R1_TRUC_V3": {
+     "regime": "2025-07-21",
+     "carrying_blocks": 2453
+    },
+    "R10_ZERO_FEE_PARENT_1P1C": {
+     "regime": "2025-07-21",
+     "carrying_blocks": 781
+    },
+    "R4_EPHEMERAL_DUST": {
+     "regime": "2026-05-31",
+     "carrying_blocks": 156
+    },
+    "R3_P2A_SPEND": {
+     "regime": "2026-05-31",
+     "carrying_blocks": 181
+    }
+   },
+   "marapool": {
+    "R1_TRUC_V3": {
+     "regime": "2025-04-24",
+     "carrying_blocks": 1682
+    },
+    "R10_ZERO_FEE_PARENT_1P1C": {
+     "regime": "2025-07-23",
+     "carrying_blocks": 525
+    },
+    "R4_EPHEMERAL_DUST": {
+     "regime": "2025-10-03",
+     "carrying_blocks": 131
+    },
+    "R3_P2A_SPEND": {
+     "regime": "2025-02-12",
+     "carrying_blocks": 151
+    }
+   },
+   "spiderpool": {
+    "R1_TRUC_V3": {
+     "regime": "2025-07-22",
+     "carrying_blocks": 2795
+    },
+    "R10_ZERO_FEE_PARENT_1P1C": {
+     "regime": "2025-07-22",
+     "carrying_blocks": 930
+    },
+    "R4_EPHEMERAL_DUST": {
+     "regime": "2025-09-07",
+     "carrying_blocks": 234
+    },
+    "R3_P2A_SPEND": {
+     "regime": "2025-10-07",
+     "carrying_blocks": 217
+    }
+   },
+   "oceanxyz": {
+    "R1_TRUC_V3": {
+     "regime": "2025-11-27",
+     "carrying_blocks": 676
+    },
+    "R10_ZERO_FEE_PARENT_1P1C": {
+     "regime": "2025-11-27",
+     "carrying_blocks": 52
+    },
+    "R4_EPHEMERAL_DUST": {
+     "regime": "2025-11-27",
+     "carrying_blocks": 20
+    },
+    "R3_P2A_SPEND": {
+     "regime": "2025-11-27",
+     "carrying_blocks": 19
+    }
+   }
+  }
+ }
+}

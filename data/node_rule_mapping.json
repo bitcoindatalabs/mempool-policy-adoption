@@ -1,0 +1,2693 @@
+{
+ "generated_by": "src/02b_node_rules.py",
+ "meaning": "relays = the release's default configuration accepts the rule's transactions into its mempool and relays them (R8: replaces without the BIP 125 signal). A default is not a setting: an operator can change most of these (registry setting_or_code).",
+ "repos": {
+  "core": {
+   "path": "bitcoin",
+   "url": "https://github.com/bitcoin/bitcoin",
+   "registry_newest_tag": "v32.1"
+  },
+  "knots": {
+   "path": "bitcoinknots",
+   "url": "https://github.com/bitcoinknots/bitcoin",
+   "head": "5811235e3f5da687de1ac8ca731331a2fc24a350"
+  }
+ },
+ "rules": {
+  "R1_TRUC_V3": {
+   "core": {
+    "first_release": {
+     "tag": "v28.0",
+     "date": "2024-10-01"
+    },
+    "first_by_release_line": {
+     "28": {
+      "tag": "v28.0",
+      "date": "2024-10-01",
+      "version": "28.0.0"
+     },
+     "29": {
+      "tag": "v29.0",
+      "date": "2025-04-11",
+      "version": "29.0.0"
+     },
+     "30": {
+      "tag": "v30.0",
+      "date": "2025-10-09",
+      "version": "30.0.0"
+     },
+     "31": {
+      "tag": "v31.0",
+      "date": "2026-04-15",
+      "version": "31.0.0"
+     },
+     "32": {
+      "tag": "v32.0",
+      "date": "2026-10-21",
+      "version": "32.0.0"
+     }
+    },
+    "monotone_within_lines": true,
+    "no_gaps_after_first": true,
+    "evidence_first": [
+     {
+      "cite": "v28.0:src/policy/policy.h:134",
+      "line": 134,
+      "match": true,
+      "file": true,
+      "text": "static constexpr decltype(CTransaction::version) TX_MAX_STANDARD_VERSION{3};",
+      "pattern": "TX_MAX_STANDARD_VERSION\\{3\\}",
+      "expect": true,
+      "ok": true
+     },
+     {
+      "cite": "v28.0:src/policy/truc_policy.h:30",
+      "line": 30,
+      "match": true,
+      "file": true,
+      "text": "static constexpr int64_t TRUC_MAX_VSIZE{10000};",
+      "pattern": "TRUC_MAX_VSIZE\\{10000\\}",
+      "expect": true,
+      "ok": true
+     },
+     {
+      "cite": "v28.0:src/policy/truc_policy.h:32",
+      "line": 32,
+      "match": true,
+      "file": true,
+      "text": "static constexpr int64_t TRUC_CHILD_MAX_VSIZE{1000};",
+      "pattern": "TRUC_CHILD_MAX_VSIZE\\{1000\\}",
+      "expect": true,
+      "ok": true
+     }
+    ],
+    "evidence_before": [
+     {
+      "cite": "v27.1:src/policy/policy.h",
+      "line": null,
+      "match": false,
+      "file": true,
+      "pattern": "TX_MAX_STANDARD_VERSION\\{3\\}",
+      "expect": true,
+      "ok": false
+     },
+     {
+      "cite": "v27.1:src/policy/truc_policy.h",
+      "line": null,
+      "match": false,
+      "file": false,
+      "pattern": "TRUC_MAX_VSIZE\\{10000\\}",
+      "expect": true,
+      "ok": false
+     },
+     {
+      "cite": "v27.1:src/policy/truc_policy.h",
+      "line": null,
+      "match": false,
+      "file": false,
+      "pattern": "TRUC_CHILD_MAX_VSIZE\\{1000\\}",
+      "expect": true,
+      "ok": false
+     },
+     {
+      "cite": "v27.1:src/policy/policy.h",
+      "line": null,
+      "match": false,
+      "file": true,
+      "pattern": "TX_MAX_STANDARD_VERSION\\{3\\}",
+      "expect": true,
+      "ok": false
+     },
+     {
+      "cite": "v27.1:src/policy/truc_policy.h",
+      "line": null,
+      "match": false,
+      "file": false,
+      "pattern": "TRUC_MAX_VSIZE\\{10'000\\}",
+      "expect": true,
+      "ok": false
+     },
+     {
+      "cite": "v27.1:src/policy/truc_policy.h",
+      "line": null,
+      "match": false,
+      "file": false,
+      "pattern": "TRUC_CHILD_MAX_VSIZE\\{1000\\}",
+      "expect": true,
+      "ok": false
+     }
+    ],
+    "registry_primary": {
+     "release": "v28.0",
+     "date": "2024-10-01"
+    }
+   },
+   "knots": {
+    "relays_in_any_release": true,
+    "first_release": {
+     "tag": "v27.1.knots20240621",
+     "date": "2024-06-22"
+    },
+    "all_later_releases_relay": true,
+    "evidence_first": [
+     {
+      "cite": "v27.1.knots20240621:src/policy/policy.h:162",
+      "line": 162,
+      "match": true,
+      "file": true,
+      "text": "static constexpr decltype(CTransaction::nVersion) TX_MAX_STANDARD_VERSION{3};",
+      "pattern": "TX_MAX_STANDARD_VERSION\\{3\\}",
+      "expect": true,
+      "ok": true
+     },
+     {
+      "cite": "v27.1.knots20240621:src/kernel/mempool_options.h:31",
+      "line": 31,
+      "match": true,
+      "file": true,
+      "text": "static constexpr TRUCPolicy DEFAULT_MEMPOOL_TRUC_POLICY{TRUCPolicy::Accept};",
+      "pattern": "DEFAULT_MEMPOOL_TRUC_POLICY\\{TRUCPolicy::(Accept|Enforce)\\}",
+      "expect": true,
+      "ok": true
+     }
+    ],
+    "evidence_latest": [
+     {
+      "cite": "v29.5.knots20260508:src/policy/policy.h:201",
+      "line": 201,
+      "match": true,
+      "file": true,
+      "text": "static constexpr decltype(CTransaction::version) TX_MAX_STANDARD_VERSION{3};",
+      "pattern": "TX_MAX_STANDARD_VERSION\\{3\\}",
+      "expect": true,
+      "ok": true
+     },
+     {
+      "cite": "v29.5.knots20260508:src/kernel/mempool_options.h:36",
+      "line": 36,
+      "match": true,
+      "file": true,
+      "text": "static constexpr TRUCPolicy DEFAULT_MEMPOOL_TRUC_POLICY{TRUCPolicy::Accept};",
+      "pattern": "DEFAULT_MEMPOOL_TRUC_POLICY\\{TRUCPolicy::(Accept|Enforce)\\}",
+      "expect": true,
+      "ok": true
+     }
+    ],
+    "evidence_before": [
+     {
+      "cite": "v26.1.knots20240513:src/policy/policy.h",
+      "line": null,
+      "match": false,
+      "file": true,
+      "pattern": "TX_MAX_STANDARD_VERSION\\{3\\}",
+      "expect": true,
+      "ok": false
+     },
+     {
+      "cite": "v26.1.knots20240513:src/kernel/mempool_options.h",
+      "line": null,
+      "match": false,
+      "file": true,
+      "pattern": "DEFAULT_MEMPOOL_TRUC_POLICY\\{TRUCPolicy::(Accept|Enforce)\\}",
+      "expect": true,
+      "ok": false
+     }
+    ],
+    "context_latest": [
+     {
+      "cite": "v29.5.knots20260508:src/init.cpp:743",
+      "line": 743,
+      "match": true,
+      "file": true,
+      "text": "argsman.AddArg(\"-mempooltruc\", strprintf(\"Behaviour for transactions requesting TRUC limits: \\\"reject\\\" the transactions entirely, \\\"accept\\\" them just like any"
+     }
+    ]
+   }
+  },
+  "R3_P2A_SPEND": {
+   "core": {
+    "first_release": {
+     "tag": "v28.0",
+     "date": "2024-10-01"
+    },
+    "first_by_release_line": {
+     "28": {
+      "tag": "v28.0",
+      "date": "2024-10-01",
+      "version": "28.0.0"
+     },
+     "29": {
+      "tag": "v29.0",
+      "date": "2025-04-11",
+      "version": "29.0.0"
+     },
+     "30": {
+      "tag": "v30.0",
+      "date": "2025-10-09",
+      "version": "30.0.0"
+     },
+     "31": {
+      "tag": "v31.0",
+      "date": "2026-04-15",
+      "version": "31.0.0"
+     },
+     "32": {
+      "tag": "v32.0",
+      "date": "2026-10-21",
+      "version": "32.0.0"
+     }
+    },
+    "monotone_within_lines": true,
+    "no_gaps_after_first": true,
+    "evidence_first": [
+     {
+      "cite": "v28.0:src/policy/policy.cpp:229",
+      "line": 229,
+      "match": true,
+      "file": true,
+      "text": "if (prevScript.IsPayToAnchor()) {",
+      "pattern": "IsPayToAnchor",
+      "expect": true,
+      "ok": true
+     }
+    ],
+    "evidence_before": [
+     {
+      "cite": "v27.1:src/policy/policy.cpp",
+      "line": null,
+      "match": false,
+      "file": true,
+      "pattern": "IsPayToAnchor",
+      "expect": true,
+      "ok": false
+     }
+    ],
+    "registry_primary": {
+     "release": "v28.0",
+     "date": "2024-10-01"
+    }
+   },
+   "knots": {
+    "relays_in_any_release": true,
+    "first_release": {
+     "tag": "v28.1.knots20250305",
+     "date": "2025-03-06"
+    },
+    "all_later_releases_relay": true,
+    "evidence_first": [
+     {
+      "cite": "v28.1.knots20250305:src/policy/policy.cpp:291",
+      "line": 291,
+      "match": true,
+      "file": true,
+      "text": "if (prevScript.IsPayToAnchor()) {",
+      "pattern": "IsPayToAnchor",
+      "expect": true,
+      "ok": true
+     },
+     {
+      "cite": "v28.1.knots20250305:src/script/interpreter.cpp:1953",
+      "line": 1953,
+      "match": true,
+      "file": true,
+      "text": "} else if (!is_p2sh && CScript::IsPayToAnchor(witversion, program)) {",
+      "pattern": "IsPayToAnchor",
+      "expect": true,
+      "ok": true
+     }
+    ],
+    "evidence_latest": [
+     {
+      "cite": "v29.5.knots20260508:src/policy/policy.cpp:445",
+      "line": 445,
+      "match": true,
+      "file": true,
+      "text": "if (prevScript.IsPayToAnchor()) {",
+      "pattern": "IsPayToAnchor",
+      "expect": true,
+      "ok": true
+     },
+     {
+      "cite": "v29.5.knots20260508:src/script/interpreter.cpp:2189",
+      "line": 2189,
+      "match": true,
+      "file": true,
+      "text": "} else if (stack.empty() && !is_p2sh && CScript::IsPayToAnchor(witversion, program)) {",
+      "pattern": "IsPayToAnchor",
+      "expect": true,
+      "ok": true
+     }
+    ],
+    "evidence_before": [
+     {
+      "cite": "v27.1.knots20240801:src/policy/policy.cpp",
+      "line": null,
+      "match": false,
+      "file": true,
+      "pattern": "IsPayToAnchor",
+      "expect": true,
+      "ok": false
+     },
+     {
+      "cite": "v27.1.knots20240801:src/script/interpreter.cpp",
+      "line": null,
+      "match": false,
+      "file": true,
+      "pattern": "IsPayToAnchor",
+      "expect": true,
+      "ok": false
+     }
+    ],
+    "context_latest": []
+   }
+  },
+  "R4_EPHEMERAL_DUST": {
+   "core": {
+    "first_release": {
+     "tag": "v29.0",
+     "date": "2025-04-11"
+    },
+    "first_by_release_line": {
+     "29": {
+      "tag": "v29.0",
+      "date": "2025-04-11",
+      "version": "29.0.0"
+     },
+     "30": {
+      "tag": "v30.0",
+      "date": "2025-10-09",
+      "version": "30.0.0"
+     },
+     "31": {
+      "tag": "v31.0",
+      "date": "2026-04-15",
+      "version": "31.0.0"
+     },
+     "32": {
+      "tag": "v32.0",
+      "date": "2026-10-21",
+      "version": "32.0.0"
+     }
+    },
+    "monotone_within_lines": true,
+    "no_gaps_after_first": true,
+    "evidence_first": [
+     {
+      "cite": "v29.0:src/policy/ephemeral_policy.cpp:23",
+      "line": 23,
+      "match": true,
+      "file": true,
+      "text": "bool PreCheckEphemeralTx(const CTransaction& tx, CFeeRate dust_relay_rate, CAmount base_fee, CAmount mod_fee, TxValidationState& state)",
+      "pattern": "PreCheckEphemeralTx|CheckEphemeralSpends",
+      "expect": true,
+      "ok": true
+     }
+    ],
+    "evidence_before": [
+     {
+      "cite": "v28.1:src/policy/ephemeral_policy.cpp",
+      "line": null,
+      "match": false,
+      "file": false,
+      "pattern": "PreCheckEphemeralTx|CheckEphemeralSpends",
+      "expect": true,
+      "ok": false
+     }
+    ],
+    "registry_primary": {
+     "release": "v29.0",
+     "date": "2025-04-11"
+    }
+   },
+   "knots": {
+    "relays_in_any_release": false,
+    "first_release": null,
+    "all_later_releases_relay": false,
+    "evidence_first": null,
+    "evidence_latest": [
+     {
+      "cite": "v29.5.knots20260508:src/policy/ephemeral_policy.cpp:23",
+      "line": 23,
+      "match": true,
+      "file": true,
+      "text": "bool PreCheckEphemeralTx(const CTransaction& tx, CFeeRate dust_relay_rate, CAmount base_fee, CAmount mod_fee, TxValidationState& state)",
+      "pattern": "PreCheckEphemeralTx|CheckEphemeralSpends",
+      "expect": true,
+      "ok": true
+     },
+     {
+      "cite": "v29.5.knots20260508:src/policy/policy.h:78",
+      "line": 78,
+      "match": true,
+      "file": true,
+      "text": "static constexpr bool DEFAULT_PERMITEPHEMERAL_DUST{false};",
+      "pattern": "DEFAULT_PERMITEPHEMERAL_DUST\\{false\\}",
+      "expect": false,
+      "ok": false
+     },
+     {
+      "cite": "v29.5.knots20260508:src/validation.cpp:1158",
+      "line": 1158,
+      "match": true,
+      "file": true,
+      "text": "if ((ws.m_ptx->version != TRUC_VERSION || m_pool.m_opts.truc_policy != TRUCPolicy::Enforce) && ws.m_modified_fees < m_pool.m_opts.min_relay_feerate.GetFee(ws.m_",
+      "pattern": "\\(ws\\.m_ptx->version != TRUC_VERSION \\|\\| m_pool\\.m_opts\\.truc_policy != TRUCPolicy::Enforce\\) && ws\\.m_modified_fees < m_pool\\.m_opts\\.min_relay_feerate",
+      "expect": false,
+      "ok": false
+     }
+    ],
+    "evidence_before": [
+     {
+      "cite": "v29.5.knots20260508:src/policy/ephemeral_policy.cpp:23",
+      "line": 23,
+      "match": true,
+      "file": true,
+      "text": "bool PreCheckEphemeralTx(const CTransaction& tx, CFeeRate dust_relay_rate, CAmount base_fee, CAmount mod_fee, TxValidationState& state)",
+      "pattern": "PreCheckEphemeralTx|CheckEphemeralSpends",
+      "expect": true,
+      "ok": true
+     },
+     {
+      "cite": "v29.5.knots20260508:src/policy/policy.h:78",
+      "line": 78,
+      "match": true,
+      "file": true,
+      "text": "static constexpr bool DEFAULT_PERMITEPHEMERAL_DUST{false};",
+      "pattern": "DEFAULT_PERMITEPHEMERAL_DUST\\{false\\}",
+      "expect": false,
+      "ok": false
+     },
+     {
+      "cite": "v29.5.knots20260508:src/validation.cpp:1158",
+      "line": 1158,
+      "match": true,
+      "file": true,
+      "text": "if ((ws.m_ptx->version != TRUC_VERSION || m_pool.m_opts.truc_policy != TRUCPolicy::Enforce) && ws.m_modified_fees < m_pool.m_opts.min_relay_feerate.GetFee(ws.m_",
+      "pattern": "\\(ws\\.m_ptx->version != TRUC_VERSION \\|\\| m_pool\\.m_opts\\.truc_policy != TRUCPolicy::Enforce\\) && ws\\.m_modified_fees < m_pool\\.m_opts\\.min_relay_feerate",
+      "expect": false,
+      "ok": false
+     }
+    ],
+    "context_latest": [
+     {
+      "cite": "v29.5.knots20260508:src/init.cpp:756",
+      "line": 756,
+      "match": true,
+      "file": true,
+      "text": "argsman.AddArg(\"-permitephemeral=<options>\","
+     },
+     {
+      "cite": "v29.5.knots20260508:src/kernel/mempool_options.h:36",
+      "line": 36,
+      "match": true,
+      "file": true,
+      "text": "static constexpr TRUCPolicy DEFAULT_MEMPOOL_TRUC_POLICY{TRUCPolicy::Accept};"
+     },
+     {
+      "cite": "v29.5.knots20260508:src/validation.cpp:1158",
+      "line": 1158,
+      "match": true,
+      "file": true,
+      "text": "if ((ws.m_ptx->version != TRUC_VERSION || m_pool.m_opts.truc_policy != TRUCPolicy::Enforce) && ws.m_modified_fees < m_pool.m_opts.min_relay_feerate.GetFee(ws.m_"
+     }
+    ]
+   }
+  },
+  "R5_SUB_1_SAT_VB": {
+   "core": {
+    "first_release": {
+     "tag": "v29.1",
+     "date": "2025-09-03"
+    },
+    "first_by_release_line": {
+     "28": {
+      "tag": "v28.3",
+      "date": "2025-10-16",
+      "version": "28.3.0"
+     },
+     "29": {
+      "tag": "v29.1",
+      "date": "2025-09-03",
+      "version": "29.1.0"
+     },
+     "30": {
+      "tag": "v30.0",
+      "date": "2025-10-09",
+      "version": "30.0.0"
+     },
+     "31": {
+      "tag": "v31.0",
+      "date": "2026-04-15",
+      "version": "31.0.0"
+     },
+     "32": {
+      "tag": "v32.0",
+      "date": "2026-10-21",
+      "version": "32.0.0"
+     }
+    },
+    "monotone_within_lines": true,
+    "no_gaps_after_first": true,
+    "evidence_first": [
+     {
+      "cite": "v29.1:src/policy/policy.h:66",
+      "line": 66,
+      "match": true,
+      "file": true,
+      "text": "static constexpr unsigned int DEFAULT_MIN_RELAY_TX_FEE{100};",
+      "pattern": "DEFAULT_MIN_RELAY_TX_FEE\\{100\\}",
+      "expect": true,
+      "ok": true
+     },
+     {
+      "cite": "v29.1:src/policy/policy.h:44",
+      "line": 44,
+      "match": true,
+      "file": true,
+      "text": "static constexpr unsigned int DEFAULT_INCREMENTAL_RELAY_FEE{100};",
+      "pattern": "DEFAULT_INCREMENTAL_RELAY_FEE\\{100\\}",
+      "expect": true,
+      "ok": true
+     },
+     {
+      "cite": "v29.1:src/policy/policy.h:32",
+      "line": 32,
+      "match": true,
+      "file": true,
+      "text": "static constexpr unsigned int DEFAULT_BLOCK_MIN_TX_FEE{1};",
+      "pattern": "DEFAULT_BLOCK_MIN_TX_FEE\\{1\\}",
+      "expect": true,
+      "ok": true
+     }
+    ],
+    "evidence_before": [
+     {
+      "cite": "v29.0:src/policy/policy.h",
+      "line": null,
+      "match": false,
+      "file": true,
+      "pattern": "DEFAULT_MIN_RELAY_TX_FEE\\{100\\}",
+      "expect": true,
+      "ok": false
+     },
+     {
+      "cite": "v29.0:src/policy/policy.h",
+      "line": null,
+      "match": false,
+      "file": true,
+      "pattern": "DEFAULT_INCREMENTAL_RELAY_FEE\\{100\\}",
+      "expect": true,
+      "ok": false
+     },
+     {
+      "cite": "v29.0:src/policy/policy.h",
+      "line": null,
+      "match": false,
+      "file": true,
+      "pattern": "DEFAULT_BLOCK_MIN_TX_FEE\\{1\\}",
+      "expect": true,
+      "ok": false
+     }
+    ],
+    "registry_primary": {
+     "release": "v29.1",
+     "date": "2025-09-03"
+    }
+   },
+   "knots": {
+    "relays_in_any_release": false,
+    "first_release": null,
+    "all_later_releases_relay": false,
+    "evidence_first": null,
+    "evidence_latest": [
+     {
+      "cite": "v29.5.knots20260508:src/policy/policy.h",
+      "line": null,
+      "match": false,
+      "file": true,
+      "pattern": "DEFAULT_MIN_RELAY_TX_FEE\\{100\\}",
+      "expect": true,
+      "ok": false
+     },
+     {
+      "cite": "v29.5.knots20260508:src/policy/policy.h",
+      "line": null,
+      "match": false,
+      "file": true,
+      "pattern": "DEFAULT_INCREMENTAL_RELAY_FEE\\{100\\}",
+      "expect": true,
+      "ok": false
+     }
+    ],
+    "evidence_before": [
+     {
+      "cite": "v29.5.knots20260508:src/policy/policy.h",
+      "line": null,
+      "match": false,
+      "file": true,
+      "pattern": "DEFAULT_MIN_RELAY_TX_FEE\\{100\\}",
+      "expect": true,
+      "ok": false
+     },
+     {
+      "cite": "v29.5.knots20260508:src/policy/policy.h",
+      "line": null,
+      "match": false,
+      "file": true,
+      "pattern": "DEFAULT_INCREMENTAL_RELAY_FEE\\{100\\}",
+      "expect": true,
+      "ok": false
+     }
+    ],
+    "context_latest": [
+     {
+      "cite": "v29.5.knots20260508:src/policy/policy.h:110",
+      "line": 110,
+      "match": true,
+      "file": true,
+      "text": "static constexpr unsigned int DEFAULT_MIN_RELAY_TX_FEE{1000};"
+     }
+    ]
+   }
+  },
+  "R6_OP_RETURN_UNCAPPED": {
+   "core": {
+    "first_release": {
+     "tag": "v30.0",
+     "date": "2025-10-09"
+    },
+    "first_by_release_line": {
+     "30": {
+      "tag": "v30.0",
+      "date": "2025-10-09",
+      "version": "30.0.0"
+     },
+     "31": {
+      "tag": "v31.0",
+      "date": "2026-04-15",
+      "version": "31.0.0"
+     },
+     "32": {
+      "tag": "v32.0",
+      "date": "2026-10-21",
+      "version": "32.0.0"
+     }
+    },
+    "monotone_within_lines": true,
+    "no_gaps_after_first": true,
+    "evidence_first": [
+     {
+      "cite": "v30.0:src/policy/policy.h:80",
+      "line": 80,
+      "match": true,
+      "file": true,
+      "text": "static const unsigned int MAX_OP_RETURN_RELAY = MAX_STANDARD_TX_WEIGHT / WITNESS_SCALE_FACTOR;",
+      "pattern": "MAX_OP_RETURN_RELAY\\{MAX_STANDARD_TX_WEIGHT\\s*/\\s*WITNESS_SCALE_FACTOR\\}|MAX_OP_RETURN_RELAY\\s*=\\s*MAX_STANDARD_TX_WEIGHT|DEFAULT_DATACARRIER_SIZE|MAX_OP_RETURN_RELAY\\{100000\\}|MAX_OP_RETURN_RELAY\\{100'000\\}",
+      "expect": true,
+      "ok": true
+     }
+    ],
+    "evidence_before": [
+     {
+      "cite": "v29.1:src/policy/policy.h",
+      "line": null,
+      "match": false,
+      "file": true,
+      "pattern": "MAX_OP_RETURN_RELAY\\{MAX_STANDARD_TX_WEIGHT\\s*/\\s*WITNESS_SCALE_FACTOR\\}|MAX_OP_RETURN_RELAY\\s*=\\s*MAX_STANDARD_TX_WEIGHT|DEFAULT_DATACARRIER_SIZE|MAX_OP_RETURN_RELAY\\{100000\\}|MAX_OP_RETURN_RELAY\\{100'000\\}",
+      "expect": true,
+      "ok": false
+     }
+    ],
+    "registry_primary": {
+     "release": "v30.0",
+     "date": "2025-10-09"
+    }
+   },
+   "knots": {
+    "relays_in_any_release": false,
+    "first_release": null,
+    "all_later_releases_relay": false,
+    "evidence_first": null,
+    "evidence_latest": [
+     {
+      "cite": "v29.5.knots20260508:src/policy/policy.h",
+      "line": null,
+      "match": false,
+      "file": true,
+      "pattern": "MAX_OP_RETURN_RELAY\\s*(=|\\{)\\s*(MAX_STANDARD_TX_WEIGHT|100'?000)",
+      "expect": true,
+      "ok": false
+     }
+    ],
+    "evidence_before": [
+     {
+      "cite": "v29.5.knots20260508:src/policy/policy.h",
+      "line": null,
+      "match": false,
+      "file": true,
+      "pattern": "MAX_OP_RETURN_RELAY\\s*(=|\\{)\\s*(MAX_STANDARD_TX_WEIGHT|100'?000)",
+      "expect": true,
+      "ok": false
+     }
+    ],
+    "context_latest": [
+     {
+      "cite": "v29.5.knots20260508:src/policy/policy.h:127",
+      "line": 127,
+      "match": true,
+      "file": true,
+      "text": "static const unsigned int MAX_OP_RETURN_RELAY = 83;"
+     }
+    ]
+   }
+  },
+  "R6A_OP_RETURN_SINGLE_BIG": {
+   "core": {
+    "first_release": {
+     "tag": "v30.0",
+     "date": "2025-10-09"
+    },
+    "first_by_release_line": {
+     "30": {
+      "tag": "v30.0",
+      "date": "2025-10-09",
+      "version": "30.0.0"
+     },
+     "31": {
+      "tag": "v31.0",
+      "date": "2026-04-15",
+      "version": "31.0.0"
+     },
+     "32": {
+      "tag": "v32.0",
+      "date": "2026-10-21",
+      "version": "32.0.0"
+     }
+    },
+    "monotone_within_lines": true,
+    "no_gaps_after_first": true,
+    "evidence_first": [
+     {
+      "cite": "v30.0:src/policy/policy.h:80",
+      "line": 80,
+      "match": true,
+      "file": true,
+      "text": "static const unsigned int MAX_OP_RETURN_RELAY = MAX_STANDARD_TX_WEIGHT / WITNESS_SCALE_FACTOR;",
+      "pattern": "MAX_OP_RETURN_RELAY\\s*=\\s*MAX_STANDARD_TX_WEIGHT",
+      "expect": true,
+      "ok": true
+     }
+    ],
+    "evidence_before": [
+     {
+      "cite": "v29.1:src/policy/policy.h",
+      "line": null,
+      "match": false,
+      "file": true,
+      "pattern": "MAX_OP_RETURN_RELAY\\s*=\\s*MAX_STANDARD_TX_WEIGHT",
+      "expect": true,
+      "ok": false
+     }
+    ],
+    "registry_primary": {
+     "release": "v30.0",
+     "date": "2025-10-09"
+    }
+   },
+   "knots": {
+    "relays_in_any_release": false,
+    "first_release": null,
+    "all_later_releases_relay": false,
+    "evidence_first": null,
+    "evidence_latest": [
+     {
+      "cite": "v29.5.knots20260508:src/policy/policy.h",
+      "line": null,
+      "match": false,
+      "file": true,
+      "pattern": "MAX_OP_RETURN_RELAY\\s*(=|\\{)\\s*(MAX_STANDARD_TX_WEIGHT|100'?000)",
+      "expect": true,
+      "ok": false
+     }
+    ],
+    "evidence_before": [
+     {
+      "cite": "v29.5.knots20260508:src/policy/policy.h",
+      "line": null,
+      "match": false,
+      "file": true,
+      "pattern": "MAX_OP_RETURN_RELAY\\s*(=|\\{)\\s*(MAX_STANDARD_TX_WEIGHT|100'?000)",
+      "expect": true,
+      "ok": false
+     }
+    ],
+    "context_latest": [
+     {
+      "cite": "v29.5.knots20260508:src/policy/policy.h:127",
+      "line": 127,
+      "match": true,
+      "file": true,
+      "text": "static const unsigned int MAX_OP_RETURN_RELAY = 83;"
+     }
+    ]
+   }
+  },
+  "R6B_OP_RETURN_MULTI": {
+   "core": {
+    "first_release": {
+     "tag": "v30.0",
+     "date": "2025-10-09"
+    },
+    "first_by_release_line": {
+     "30": {
+      "tag": "v30.0",
+      "date": "2025-10-09",
+      "version": "30.0.0"
+     },
+     "31": {
+      "tag": "v31.0",
+      "date": "2026-04-15",
+      "version": "31.0.0"
+     },
+     "32": {
+      "tag": "v32.0",
+      "date": "2026-10-21",
+      "version": "32.0.0"
+     }
+    },
+    "monotone_within_lines": true,
+    "no_gaps_after_first": true,
+    "evidence_first": [
+     {
+      "cite": "v30.0:src/policy/policy.cpp:136",
+      "line": 136,
+      "match": true,
+      "file": true,
+      "text": "unsigned int datacarrier_bytes_left = max_datacarrier_bytes.value_or(0);",
+      "pattern": "datacarrier_bytes_left",
+      "expect": true,
+      "ok": true
+     }
+    ],
+    "evidence_before": [
+     {
+      "cite": "v29.1:src/policy/policy.cpp",
+      "line": null,
+      "match": false,
+      "file": true,
+      "pattern": "datacarrier_bytes_left",
+      "expect": true,
+      "ok": false
+     }
+    ],
+    "registry_primary": {
+     "release": "v30.0",
+     "date": "2025-10-09"
+    }
+   },
+   "knots": {
+    "relays_in_any_release": false,
+    "first_release": null,
+    "all_later_releases_relay": false,
+    "evidence_first": null,
+    "evidence_latest": [
+     {
+      "cite": "v29.5.knots20260508:src/policy/policy.cpp:302",
+      "line": 302,
+      "match": true,
+      "file": true,
+      "text": "MaybeReject(\"multi-op-return\");",
+      "pattern": "multi-op-return",
+      "expect": false,
+      "ok": false
+     },
+     {
+      "cite": "v29.5.knots20260508:src/policy/policy.cpp:95",
+      "line": 95,
+      "match": true,
+      "file": true,
+      "text": "* IsStandardTx ignores the \"scriptpubkey\" rejection.",
+      "pattern": "IsStandardTx",
+      "expect": true,
+      "ok": true
+     }
+    ],
+    "evidence_before": [
+     {
+      "cite": "v29.5.knots20260508:src/policy/policy.cpp:302",
+      "line": 302,
+      "match": true,
+      "file": true,
+      "text": "MaybeReject(\"multi-op-return\");",
+      "pattern": "multi-op-return",
+      "expect": false,
+      "ok": false
+     },
+     {
+      "cite": "v29.5.knots20260508:src/policy/policy.cpp:95",
+      "line": 95,
+      "match": true,
+      "file": true,
+      "text": "* IsStandardTx ignores the \"scriptpubkey\" rejection.",
+      "pattern": "IsStandardTx",
+      "expect": true,
+      "ok": true
+     }
+    ],
+    "context_latest": [
+     {
+      "cite": "v29.5.knots20260508:src/policy/policy.cpp:302",
+      "line": 302,
+      "match": true,
+      "file": true,
+      "text": "MaybeReject(\"multi-op-return\");"
+     }
+    ]
+   }
+  },
+  "R7_TAPROOT_SPEND": {
+   "core": {
+    "first_release": {
+     "tag": "v0.21.1",
+     "date": "2021-04-29"
+    },
+    "first_by_release_line": {
+     "0.21": {
+      "tag": "v0.21.1",
+      "date": "2021-04-29",
+      "version": "0.21.1"
+     },
+     "22": {
+      "tag": "v22.0",
+      "date": "2021-09-08",
+      "version": "22.0.0"
+     },
+     "23": {
+      "tag": "v23.0",
+      "date": "2022-04-21",
+      "version": "23.0.0"
+     },
+     "24": {
+      "tag": "v24.0",
+      "date": "2022-11-17",
+      "version": "24.0.0"
+     },
+     "25": {
+      "tag": "v25.0",
+      "date": "2023-05-25",
+      "version": "25.0.0"
+     },
+     "26": {
+      "tag": "v26.0",
+      "date": "2023-12-04",
+      "version": "26.0.0"
+     },
+     "27": {
+      "tag": "v27.0",
+      "date": "2024-04-15",
+      "version": "27.0.0"
+     },
+     "28": {
+      "tag": "v28.0",
+      "date": "2024-10-01",
+      "version": "28.0.0"
+     },
+     "29": {
+      "tag": "v29.0",
+      "date": "2025-04-11",
+      "version": "29.0.0"
+     },
+     "30": {
+      "tag": "v30.0",
+      "date": "2025-10-09",
+      "version": "30.0.0"
+     },
+     "31": {
+      "tag": "v31.0",
+      "date": "2026-04-15",
+      "version": "31.0.0"
+     },
+     "32": {
+      "tag": "v32.0",
+      "date": "2026-10-21",
+      "version": "32.0.0"
+     }
+    },
+    "monotone_within_lines": true,
+    "no_gaps_after_first": true,
+    "evidence_first": [
+     {
+      "cite": "v0.21.1:src/chainparams.cpp:94",
+      "line": 94,
+      "match": true,
+      "file": true,
+      "text": "consensus.vDeployments[Consensus::DEPLOYMENT_TAPROOT].min_activation_height = 709632; // Approximately November 12th, 2021",
+      "pattern": "min_activation_height = 709632",
+      "expect": true,
+      "ok": true
+     }
+    ],
+    "evidence_before": [
+     {
+      "cite": "v0.21.0:src/chainparams.cpp",
+      "line": null,
+      "match": false,
+      "file": true,
+      "pattern": "min_activation_height = 709632",
+      "expect": true,
+      "ok": false
+     },
+     {
+      "cite": "v0.21.0:src/kernel/chainparams.cpp",
+      "line": null,
+      "match": false,
+      "file": false,
+      "pattern": "min_activation_height = 709632",
+      "expect": true,
+      "ok": false
+     },
+     {
+      "cite": "v0.21.0:src/kernel/chainparams.cpp",
+      "line": null,
+      "match": false,
+      "file": false,
+      "pattern": "MinBIP9WarningHeight = 711648; // taproot activation height",
+      "expect": true,
+      "ok": false
+     }
+    ],
+    "registry_primary": {
+     "release": "v0.21.1",
+     "date": "2021-04-29"
+    }
+   },
+   "knots": {
+    "relays_in_any_release": true,
+    "first_release": {
+     "tag": "v0.21.1.knots20210629",
+     "date": "2021-06-30"
+    },
+    "all_later_releases_relay": true,
+    "evidence_first": [
+     {
+      "cite": "v0.21.1.knots20210629:src/chainparams.cpp:94",
+      "line": 94,
+      "match": true,
+      "file": true,
+      "text": "consensus.vDeployments[Consensus::DEPLOYMENT_TAPROOT].min_activation_height = 709632; // Approximately November 12th, 2021",
+      "pattern": "min_activation_height = 709632",
+      "expect": true,
+      "ok": true
+     }
+    ],
+    "evidence_latest": [
+     {
+      "cite": "v29.5.knots20260508:src/kernel/chainparams.cpp:127",
+      "line": 127,
+      "match": true,
+      "file": true,
+      "text": "consensus.vDeployments[Consensus::DEPLOYMENT_TAPROOT].min_activation_height = 709632; // Approximately November 12th, 2021",
+      "pattern": "min_activation_height = 709632",
+      "expect": true,
+      "ok": true
+     }
+    ],
+    "evidence_before": [
+     {
+      "cite": "v0.21.0.knots20210130:src/chainparams.cpp",
+      "line": null,
+      "match": false,
+      "file": true,
+      "pattern": "min_activation_height = 709632",
+      "expect": true,
+      "ok": false
+     },
+     {
+      "cite": "v0.21.0.knots20210130:src/kernel/chainparams.cpp",
+      "line": null,
+      "match": false,
+      "file": false,
+      "pattern": "min_activation_height = 709632",
+      "expect": true,
+      "ok": false
+     },
+     {
+      "cite": "v0.21.0.knots20210130:src/kernel/chainparams.cpp",
+      "line": null,
+      "match": false,
+      "file": false,
+      "pattern": "MinBIP9WarningHeight = 711648; // taproot activation height",
+      "expect": true,
+      "ok": false
+     }
+    ],
+    "context_latest": []
+   }
+  },
+  "R8_FULL_RBF_DEFAULT": {
+   "core": {
+    "first_release": {
+     "tag": "v28.0",
+     "date": "2024-10-01"
+    },
+    "first_by_release_line": {
+     "28": {
+      "tag": "v28.0",
+      "date": "2024-10-01",
+      "version": "28.0.0"
+     },
+     "29": {
+      "tag": "v29.0",
+      "date": "2025-04-11",
+      "version": "29.0.0"
+     },
+     "30": {
+      "tag": "v30.0",
+      "date": "2025-10-09",
+      "version": "30.0.0"
+     },
+     "31": {
+      "tag": "v31.0",
+      "date": "2026-04-15",
+      "version": "31.0.0"
+     },
+     "32": {
+      "tag": "v32.0",
+      "date": "2026-10-21",
+      "version": "32.0.0"
+     }
+    },
+    "monotone_within_lines": true,
+    "no_gaps_after_first": true,
+    "evidence_first": [
+     {
+      "cite": "v28.0:src/kernel/mempool_options.h:25",
+      "line": 25,
+      "match": true,
+      "file": true,
+      "text": "static constexpr bool DEFAULT_MEMPOOL_FULL_RBF{true};",
+      "pattern": "DEFAULT_MEMPOOL_FULL_RBF\\{true\\}",
+      "expect": true,
+      "ok": true
+     }
+    ],
+    "evidence_before": [
+     {
+      "cite": "v27.1:src/kernel/mempool_options.h",
+      "line": null,
+      "match": false,
+      "file": true,
+      "pattern": "DEFAULT_MEMPOOL_FULL_RBF\\{true\\}",
+      "expect": true,
+      "ok": false
+     },
+     {
+      "cite": "v27.1:src/validation.cpp:465",
+      "line": 465,
+      "match": true,
+      "file": true,
+      "text": "const bool m_allow_replacement;",
+      "pattern": "m_allow_replacement",
+      "expect": true,
+      "ok": true
+     },
+     {
+      "cite": "v27.1:src/validation.cpp:775",
+      "line": 775,
+      "match": true,
+      "file": true,
+      "text": "const bool allow_rbf{m_pool.m_full_rbf || SignalsOptInRBF(*ptxConflicting) || ptxConflicting->nVersion == 3};",
+      "pattern": "SignalsOptInRBF",
+      "expect": false,
+      "ok": false
+     },
+     {
+      "cite": "v27.1:src/kernel/mempool_options.h:56",
+      "line": 56,
+      "match": true,
+      "file": true,
+      "text": "bool full_rbf{DEFAULT_MEMPOOL_FULL_RBF};",
+      "pattern": "full_rbf",
+      "expect": false,
+      "ok": false
+     }
+    ],
+    "registry_primary": {
+     "release": "v28.0",
+     "date": "2024-10-01"
+    }
+   },
+   "knots": {
+    "relays_in_any_release": true,
+    "first_release": {
+     "tag": "v25.1.knots20231115",
+     "date": "2023-11-16"
+    },
+    "all_later_releases_relay": true,
+    "evidence_first": [
+     {
+      "cite": "v25.1.knots20231115:src/kernel/mempool_options.h:28",
+      "line": 28,
+      "match": true,
+      "file": true,
+      "text": "static constexpr RBFPolicy DEFAULT_MEMPOOL_RBF_POLICY{RBFPolicy::Always};",
+      "pattern": "DEFAULT_MEMPOOL_RBF_POLICY\\{RBFPolicy::Always\\}",
+      "expect": true,
+      "ok": true
+     }
+    ],
+    "evidence_latest": [
+     {
+      "cite": "v29.5.knots20260508:src/kernel/mempool_options.h:34",
+      "line": 34,
+      "match": true,
+      "file": true,
+      "text": "static constexpr RBFPolicy DEFAULT_MEMPOOL_RBF_POLICY{RBFPolicy::Always};",
+      "pattern": "DEFAULT_MEMPOOL_RBF_POLICY\\{RBFPolicy::Always\\}",
+      "expect": true,
+      "ok": true
+     }
+    ],
+    "evidence_before": [
+     {
+      "cite": "v23.0.knots20220529:src/kernel/mempool_options.h",
+      "line": null,
+      "match": false,
+      "file": false,
+      "pattern": "DEFAULT_MEMPOOL_RBF_POLICY\\{RBFPolicy::Always\\}",
+      "expect": true,
+      "ok": false
+     }
+    ],
+    "context_latest": [
+     {
+      "cite": "v29.5.knots20260508:src/init.cpp",
+      "line": null,
+      "match": false,
+      "file": true
+     }
+    ]
+   }
+  },
+  "R10_ZERO_FEE_PARENT_1P1C": {
+   "core": {
+    "first_release": {
+     "tag": "v28.0",
+     "date": "2024-10-01"
+    },
+    "first_by_release_line": {
+     "28": {
+      "tag": "v28.0",
+      "date": "2024-10-01",
+      "version": "28.0.0"
+     },
+     "29": {
+      "tag": "v29.0",
+      "date": "2025-04-11",
+      "version": "29.0.0"
+     },
+     "30": {
+      "tag": "v30.0",
+      "date": "2025-10-09",
+      "version": "30.0.0"
+     },
+     "31": {
+      "tag": "v31.0",
+      "date": "2026-04-15",
+      "version": "31.0.0"
+     },
+     "32": {
+      "tag": "v32.0",
+      "date": "2026-10-21",
+      "version": "32.0.0"
+     }
+    },
+    "monotone_within_lines": true,
+    "no_gaps_after_first": true,
+    "evidence_first": [
+     {
+      "cite": "v28.0:src/net_processing.cpp:624",
+      "line": 624,
+      "match": true,
+      "file": true,
+      "text": "void ProcessPackageResult(const PackageToValidate& package_to_validate, const PackageMempoolAcceptResult& package_result)",
+      "pattern": "1p1c|Find1P1CPackage|package_to_validate",
+      "expect": true,
+      "ok": true
+     }
+    ],
+    "evidence_before": [
+     {
+      "cite": "v27.1:src/net_processing.cpp",
+      "line": null,
+      "match": false,
+      "file": true,
+      "pattern": "1p1c|Find1P1CPackage|package_to_validate",
+      "expect": true,
+      "ok": false
+     }
+    ],
+    "registry_primary": {
+     "release": "v28.0",
+     "date": "2024-10-01"
+    }
+   },
+   "knots": {
+    "relays_in_any_release": false,
+    "first_release": null,
+    "all_later_releases_relay": false,
+    "evidence_first": null,
+    "evidence_latest": [
+     {
+      "cite": "v29.5.knots20260508:src/net_processing.cpp:594",
+      "line": 594,
+      "match": true,
+      "file": true,
+      "text": "void ProcessPackageResult(const node::PackageToValidate& package_to_validate, const PackageMempoolAcceptResult& package_result)",
+      "pattern": "1p1c|Find1P1CPackage|package_to_validate",
+      "expect": true,
+      "ok": true
+     },
+     {
+      "cite": "v29.5.knots20260508:src/validation.cpp:1158",
+      "line": 1158,
+      "match": true,
+      "file": true,
+      "text": "if ((ws.m_ptx->version != TRUC_VERSION || m_pool.m_opts.truc_policy != TRUCPolicy::Enforce) && ws.m_modified_fees < m_pool.m_opts.min_relay_feerate.GetFee(ws.m_",
+      "pattern": "\\(ws\\.m_ptx->version != TRUC_VERSION \\|\\| m_pool\\.m_opts\\.truc_policy != TRUCPolicy::Enforce\\) && ws\\.m_modified_fees < m_pool\\.m_opts\\.min_relay_feerate",
+      "expect": false,
+      "ok": false
+     }
+    ],
+    "evidence_before": [
+     {
+      "cite": "v29.5.knots20260508:src/net_processing.cpp:594",
+      "line": 594,
+      "match": true,
+      "file": true,
+      "text": "void ProcessPackageResult(const node::PackageToValidate& package_to_validate, const PackageMempoolAcceptResult& package_result)",
+      "pattern": "1p1c|Find1P1CPackage|package_to_validate",
+      "expect": true,
+      "ok": true
+     },
+     {
+      "cite": "v29.5.knots20260508:src/validation.cpp:1158",
+      "line": 1158,
+      "match": true,
+      "file": true,
+      "text": "if ((ws.m_ptx->version != TRUC_VERSION || m_pool.m_opts.truc_policy != TRUCPolicy::Enforce) && ws.m_modified_fees < m_pool.m_opts.min_relay_feerate.GetFee(ws.m_",
+      "pattern": "\\(ws\\.m_ptx->version != TRUC_VERSION \\|\\| m_pool\\.m_opts\\.truc_policy != TRUCPolicy::Enforce\\) && ws\\.m_modified_fees < m_pool\\.m_opts\\.min_relay_feerate",
+      "expect": false,
+      "ok": false
+     }
+    ],
+    "context_latest": [
+     {
+      "cite": "v29.5.knots20260508:src/kernel/mempool_options.h:36",
+      "line": 36,
+      "match": true,
+      "file": true,
+      "text": "static constexpr TRUCPolicy DEFAULT_MEMPOOL_TRUC_POLICY{TRUCPolicy::Accept};"
+     },
+     {
+      "cite": "v29.5.knots20260508:src/validation.cpp:1158",
+      "line": 1158,
+      "match": true,
+      "file": true,
+      "text": "if ((ws.m_ptx->version != TRUC_VERSION || m_pool.m_opts.truc_policy != TRUCPolicy::Enforce) && ws.m_modified_fees < m_pool.m_opts.min_relay_feerate.GetFee(ws.m_"
+     }
+    ]
+   }
+  }
+ },
+ "core_releases": [
+  {
+   "tag": "v0.20.0",
+   "date": "2020-06-02",
+   "version": "0.20.0",
+   "release_line": "0.20",
+   "relays": {
+    "R1_TRUC_V3": false,
+    "R3_P2A_SPEND": false,
+    "R4_EPHEMERAL_DUST": false,
+    "R5_SUB_1_SAT_VB": false,
+    "R6_OP_RETURN_UNCAPPED": false,
+    "R6A_OP_RETURN_SINGLE_BIG": false,
+    "R6B_OP_RETURN_MULTI": false,
+    "R7_TAPROOT_SPEND": false,
+    "R8_FULL_RBF_DEFAULT": false,
+    "R10_ZERO_FEE_PARENT_1P1C": false
+   }
+  },
+  {
+   "tag": "v0.20.1",
+   "date": "2020-07-31",
+   "version": "0.20.1",
+   "release_line": "0.20",
+   "relays": {
+    "R1_TRUC_V3": false,
+    "R3_P2A_SPEND": false,
+    "R4_EPHEMERAL_DUST": false,
+    "R5_SUB_1_SAT_VB": false,
+    "R6_OP_RETURN_UNCAPPED": false,
+    "R6A_OP_RETURN_SINGLE_BIG": false,
+    "R6B_OP_RETURN_MULTI": false,
+    "R7_TAPROOT_SPEND": false,
+    "R8_FULL_RBF_DEFAULT": false,
+    "R10_ZERO_FEE_PARENT_1P1C": false
+   }
+  },
+  {
+   "tag": "v0.20.2",
+   "date": "2021-10-18",
+   "version": "0.20.2",
+   "release_line": "0.20",
+   "relays": {
+    "R1_TRUC_V3": false,
+    "R3_P2A_SPEND": false,
+    "R4_EPHEMERAL_DUST": false,
+    "R5_SUB_1_SAT_VB": false,
+    "R6_OP_RETURN_UNCAPPED": false,
+    "R6A_OP_RETURN_SINGLE_BIG": false,
+    "R6B_OP_RETURN_MULTI": false,
+    "R7_TAPROOT_SPEND": false,
+    "R8_FULL_RBF_DEFAULT": false,
+    "R10_ZERO_FEE_PARENT_1P1C": false
+   }
+  },
+  {
+   "tag": "v0.21.0",
+   "date": "2021-01-13",
+   "version": "0.21.0",
+   "release_line": "0.21",
+   "relays": {
+    "R1_TRUC_V3": false,
+    "R3_P2A_SPEND": false,
+    "R4_EPHEMERAL_DUST": false,
+    "R5_SUB_1_SAT_VB": false,
+    "R6_OP_RETURN_UNCAPPED": false,
+    "R6A_OP_RETURN_SINGLE_BIG": false,
+    "R6B_OP_RETURN_MULTI": false,
+    "R7_TAPROOT_SPEND": false,
+    "R8_FULL_RBF_DEFAULT": false,
+    "R10_ZERO_FEE_PARENT_1P1C": false
+   }
+  },
+  {
+   "tag": "v0.21.1",
+   "date": "2021-04-29",
+   "version": "0.21.1",
+   "release_line": "0.21",
+   "relays": {
+    "R1_TRUC_V3": false,
+    "R3_P2A_SPEND": false,
+    "R4_EPHEMERAL_DUST": false,
+    "R5_SUB_1_SAT_VB": false,
+    "R6_OP_RETURN_UNCAPPED": false,
+    "R6A_OP_RETURN_SINGLE_BIG": false,
+    "R6B_OP_RETURN_MULTI": false,
+    "R7_TAPROOT_SPEND": true,
+    "R8_FULL_RBF_DEFAULT": false,
+    "R10_ZERO_FEE_PARENT_1P1C": false
+   }
+  },
+  {
+   "tag": "v0.21.2",
+   "date": "2021-09-23",
+   "version": "0.21.2",
+   "release_line": "0.21",
+   "relays": {
+    "R1_TRUC_V3": false,
+    "R3_P2A_SPEND": false,
+    "R4_EPHEMERAL_DUST": false,
+    "R5_SUB_1_SAT_VB": false,
+    "R6_OP_RETURN_UNCAPPED": false,
+    "R6A_OP_RETURN_SINGLE_BIG": false,
+    "R6B_OP_RETURN_MULTI": false,
+    "R7_TAPROOT_SPEND": true,
+    "R8_FULL_RBF_DEFAULT": false,
+    "R10_ZERO_FEE_PARENT_1P1C": false
+   }
+  },
+  {
+   "tag": "v22.0",
+   "date": "2021-09-08",
+   "version": "22.0.0",
+   "release_line": "22",
+   "relays": {
+    "R1_TRUC_V3": false,
+    "R3_P2A_SPEND": false,
+    "R4_EPHEMERAL_DUST": false,
+    "R5_SUB_1_SAT_VB": false,
+    "R6_OP_RETURN_UNCAPPED": false,
+    "R6A_OP_RETURN_SINGLE_BIG": false,
+    "R6B_OP_RETURN_MULTI": false,
+    "R7_TAPROOT_SPEND": true,
+    "R8_FULL_RBF_DEFAULT": false,
+    "R10_ZERO_FEE_PARENT_1P1C": false
+   }
+  },
+  {
+   "tag": "v22.1",
+   "date": "2022-12-05",
+   "version": "22.1.0",
+   "release_line": "22",
+   "relays": {
+    "R1_TRUC_V3": false,
+    "R3_P2A_SPEND": false,
+    "R4_EPHEMERAL_DUST": false,
+    "R5_SUB_1_SAT_VB": false,
+    "R6_OP_RETURN_UNCAPPED": false,
+    "R6A_OP_RETURN_SINGLE_BIG": false,
+    "R6B_OP_RETURN_MULTI": false,
+    "R7_TAPROOT_SPEND": true,
+    "R8_FULL_RBF_DEFAULT": false,
+    "R10_ZERO_FEE_PARENT_1P1C": false
+   }
+  },
+  {
+   "tag": "v23.0",
+   "date": "2022-04-21",
+   "version": "23.0.0",
+   "release_line": "23",
+   "relays": {
+    "R1_TRUC_V3": false,
+    "R3_P2A_SPEND": false,
+    "R4_EPHEMERAL_DUST": false,
+    "R5_SUB_1_SAT_VB": false,
+    "R6_OP_RETURN_UNCAPPED": false,
+    "R6A_OP_RETURN_SINGLE_BIG": false,
+    "R6B_OP_RETURN_MULTI": false,
+    "R7_TAPROOT_SPEND": true,
+    "R8_FULL_RBF_DEFAULT": false,
+    "R10_ZERO_FEE_PARENT_1P1C": false
+   }
+  },
+  {
+   "tag": "v23.1",
+   "date": "2022-12-16",
+   "version": "23.1.0",
+   "release_line": "23",
+   "relays": {
+    "R1_TRUC_V3": false,
+    "R3_P2A_SPEND": false,
+    "R4_EPHEMERAL_DUST": false,
+    "R5_SUB_1_SAT_VB": false,
+    "R6_OP_RETURN_UNCAPPED": false,
+    "R6A_OP_RETURN_SINGLE_BIG": false,
+    "R6B_OP_RETURN_MULTI": false,
+    "R7_TAPROOT_SPEND": true,
+    "R8_FULL_RBF_DEFAULT": false,
+    "R10_ZERO_FEE_PARENT_1P1C": false
+   }
+  },
+  {
+   "tag": "v23.2",
+   "date": "2023-05-16",
+   "version": "23.2.0",
+   "release_line": "23",
+   "relays": {
+    "R1_TRUC_V3": false,
+    "R3_P2A_SPEND": false,
+    "R4_EPHEMERAL_DUST": false,
+    "R5_SUB_1_SAT_VB": false,
+    "R6_OP_RETURN_UNCAPPED": false,
+    "R6A_OP_RETURN_SINGLE_BIG": false,
+    "R6B_OP_RETURN_MULTI": false,
+    "R7_TAPROOT_SPEND": true,
+    "R8_FULL_RBF_DEFAULT": false,
+    "R10_ZERO_FEE_PARENT_1P1C": false
+   }
+  },
+  {
+   "tag": "v24.0",
+   "date": "2022-11-17",
+   "version": "24.0.0",
+   "release_line": "24",
+   "relays": {
+    "R1_TRUC_V3": false,
+    "R3_P2A_SPEND": false,
+    "R4_EPHEMERAL_DUST": false,
+    "R5_SUB_1_SAT_VB": false,
+    "R6_OP_RETURN_UNCAPPED": false,
+    "R6A_OP_RETURN_SINGLE_BIG": false,
+    "R6B_OP_RETURN_MULTI": false,
+    "R7_TAPROOT_SPEND": true,
+    "R8_FULL_RBF_DEFAULT": false,
+    "R10_ZERO_FEE_PARENT_1P1C": false
+   }
+  },
+  {
+   "tag": "v24.0.1",
+   "date": "2022-12-06",
+   "version": "24.0.1",
+   "release_line": "24",
+   "relays": {
+    "R1_TRUC_V3": false,
+    "R3_P2A_SPEND": false,
+    "R4_EPHEMERAL_DUST": false,
+    "R5_SUB_1_SAT_VB": false,
+    "R6_OP_RETURN_UNCAPPED": false,
+    "R6A_OP_RETURN_SINGLE_BIG": false,
+    "R6B_OP_RETURN_MULTI": false,
+    "R7_TAPROOT_SPEND": true,
+    "R8_FULL_RBF_DEFAULT": false,
+    "R10_ZERO_FEE_PARENT_1P1C": false
+   }
+  },
+  {
+   "tag": "v24.1",
+   "date": "2023-05-16",
+   "version": "24.1.0",
+   "release_line": "24",
+   "relays": {
+    "R1_TRUC_V3": false,
+    "R3_P2A_SPEND": false,
+    "R4_EPHEMERAL_DUST": false,
+    "R5_SUB_1_SAT_VB": false,
+    "R6_OP_RETURN_UNCAPPED": false,
+    "R6A_OP_RETURN_SINGLE_BIG": false,
+    "R6B_OP_RETURN_MULTI": false,
+    "R7_TAPROOT_SPEND": true,
+    "R8_FULL_RBF_DEFAULT": false,
+    "R10_ZERO_FEE_PARENT_1P1C": false
+   }
+  },
+  {
+   "tag": "v24.2",
+   "date": "2023-10-23",
+   "version": "24.2.0",
+   "release_line": "24",
+   "relays": {
+    "R1_TRUC_V3": false,
+    "R3_P2A_SPEND": false,
+    "R4_EPHEMERAL_DUST": false,
+    "R5_SUB_1_SAT_VB": false,
+    "R6_OP_RETURN_UNCAPPED": false,
+    "R6A_OP_RETURN_SINGLE_BIG": false,
+    "R6B_OP_RETURN_MULTI": false,
+    "R7_TAPROOT_SPEND": true,
+    "R8_FULL_RBF_DEFAULT": false,
+    "R10_ZERO_FEE_PARENT_1P1C": false
+   }
+  },
+  {
+   "tag": "v25.0",
+   "date": "2023-05-25",
+   "version": "25.0.0",
+   "release_line": "25",
+   "relays": {
+    "R1_TRUC_V3": false,
+    "R3_P2A_SPEND": false,
+    "R4_EPHEMERAL_DUST": false,
+    "R5_SUB_1_SAT_VB": false,
+    "R6_OP_RETURN_UNCAPPED": false,
+    "R6A_OP_RETURN_SINGLE_BIG": false,
+    "R6B_OP_RETURN_MULTI": false,
+    "R7_TAPROOT_SPEND": true,
+    "R8_FULL_RBF_DEFAULT": false,
+    "R10_ZERO_FEE_PARENT_1P1C": false
+   }
+  },
+  {
+   "tag": "v25.1",
+   "date": "2023-10-16",
+   "version": "25.1.0",
+   "release_line": "25",
+   "relays": {
+    "R1_TRUC_V3": false,
+    "R3_P2A_SPEND": false,
+    "R4_EPHEMERAL_DUST": false,
+    "R5_SUB_1_SAT_VB": false,
+    "R6_OP_RETURN_UNCAPPED": false,
+    "R6A_OP_RETURN_SINGLE_BIG": false,
+    "R6B_OP_RETURN_MULTI": false,
+    "R7_TAPROOT_SPEND": true,
+    "R8_FULL_RBF_DEFAULT": false,
+    "R10_ZERO_FEE_PARENT_1P1C": false
+   }
+  },
+  {
+   "tag": "v25.2",
+   "date": "2024-04-04",
+   "version": "25.2.0",
+   "release_line": "25",
+   "relays": {
+    "R1_TRUC_V3": false,
+    "R3_P2A_SPEND": false,
+    "R4_EPHEMERAL_DUST": false,
+    "R5_SUB_1_SAT_VB": false,
+    "R6_OP_RETURN_UNCAPPED": false,
+    "R6A_OP_RETURN_SINGLE_BIG": false,
+    "R6B_OP_RETURN_MULTI": false,
+    "R7_TAPROOT_SPEND": true,
+    "R8_FULL_RBF_DEFAULT": false,
+    "R10_ZERO_FEE_PARENT_1P1C": false
+   }
+  },
+  {
+   "tag": "v26.0",
+   "date": "2023-12-04",
+   "version": "26.0.0",
+   "release_line": "26",
+   "relays": {
+    "R1_TRUC_V3": false,
+    "R3_P2A_SPEND": false,
+    "R4_EPHEMERAL_DUST": false,
+    "R5_SUB_1_SAT_VB": false,
+    "R6_OP_RETURN_UNCAPPED": false,
+    "R6A_OP_RETURN_SINGLE_BIG": false,
+    "R6B_OP_RETURN_MULTI": false,
+    "R7_TAPROOT_SPEND": true,
+    "R8_FULL_RBF_DEFAULT": false,
+    "R10_ZERO_FEE_PARENT_1P1C": false
+   }
+  },
+  {
+   "tag": "v26.1",
+   "date": "2024-03-25",
+   "version": "26.1.0",
+   "release_line": "26",
+   "relays": {
+    "R1_TRUC_V3": false,
+    "R3_P2A_SPEND": false,
+    "R4_EPHEMERAL_DUST": false,
+    "R5_SUB_1_SAT_VB": false,
+    "R6_OP_RETURN_UNCAPPED": false,
+    "R6A_OP_RETURN_SINGLE_BIG": false,
+    "R6B_OP_RETURN_MULTI": false,
+    "R7_TAPROOT_SPEND": true,
+    "R8_FULL_RBF_DEFAULT": false,
+    "R10_ZERO_FEE_PARENT_1P1C": false
+   }
+  },
+  {
+   "tag": "v26.2",
+   "date": "2024-07-03",
+   "version": "26.2.0",
+   "release_line": "26",
+   "relays": {
+    "R1_TRUC_V3": false,
+    "R3_P2A_SPEND": false,
+    "R4_EPHEMERAL_DUST": false,
+    "R5_SUB_1_SAT_VB": false,
+    "R6_OP_RETURN_UNCAPPED": false,
+    "R6A_OP_RETURN_SINGLE_BIG": false,
+    "R6B_OP_RETURN_MULTI": false,
+    "R7_TAPROOT_SPEND": true,
+    "R8_FULL_RBF_DEFAULT": false,
+    "R10_ZERO_FEE_PARENT_1P1C": false
+   }
+  },
+  {
+   "tag": "v27.0",
+   "date": "2024-04-15",
+   "version": "27.0.0",
+   "release_line": "27",
+   "relays": {
+    "R1_TRUC_V3": false,
+    "R3_P2A_SPEND": false,
+    "R4_EPHEMERAL_DUST": false,
+    "R5_SUB_1_SAT_VB": false,
+    "R6_OP_RETURN_UNCAPPED": false,
+    "R6A_OP_RETURN_SINGLE_BIG": false,
+    "R6B_OP_RETURN_MULTI": false,
+    "R7_TAPROOT_SPEND": true,
+    "R8_FULL_RBF_DEFAULT": false,
+    "R10_ZERO_FEE_PARENT_1P1C": false
+   }
+  },
+  {
+   "tag": "v27.1",
+   "date": "2024-06-11",
+   "version": "27.1.0",
+   "release_line": "27",
+   "relays": {
+    "R1_TRUC_V3": false,
+    "R3_P2A_SPEND": false,
+    "R4_EPHEMERAL_DUST": false,
+    "R5_SUB_1_SAT_VB": false,
+    "R6_OP_RETURN_UNCAPPED": false,
+    "R6A_OP_RETURN_SINGLE_BIG": false,
+    "R6B_OP_RETURN_MULTI": false,
+    "R7_TAPROOT_SPEND": true,
+    "R8_FULL_RBF_DEFAULT": false,
+    "R10_ZERO_FEE_PARENT_1P1C": false
+   }
+  },
+  {
+   "tag": "v27.2",
+   "date": "2024-10-31",
+   "version": "27.2.0",
+   "release_line": "27",
+   "relays": {
+    "R1_TRUC_V3": false,
+    "R3_P2A_SPEND": false,
+    "R4_EPHEMERAL_DUST": false,
+    "R5_SUB_1_SAT_VB": false,
+    "R6_OP_RETURN_UNCAPPED": false,
+    "R6A_OP_RETURN_SINGLE_BIG": false,
+    "R6B_OP_RETURN_MULTI": false,
+    "R7_TAPROOT_SPEND": true,
+    "R8_FULL_RBF_DEFAULT": false,
+    "R10_ZERO_FEE_PARENT_1P1C": false
+   }
+  },
+  {
+   "tag": "v28.0",
+   "date": "2024-10-01",
+   "version": "28.0.0",
+   "release_line": "28",
+   "relays": {
+    "R1_TRUC_V3": true,
+    "R3_P2A_SPEND": true,
+    "R4_EPHEMERAL_DUST": false,
+    "R5_SUB_1_SAT_VB": false,
+    "R6_OP_RETURN_UNCAPPED": false,
+    "R6A_OP_RETURN_SINGLE_BIG": false,
+    "R6B_OP_RETURN_MULTI": false,
+    "R7_TAPROOT_SPEND": true,
+    "R8_FULL_RBF_DEFAULT": true,
+    "R10_ZERO_FEE_PARENT_1P1C": true
+   }
+  },
+  {
+   "tag": "v28.1",
+   "date": "2025-01-07",
+   "version": "28.1.0",
+   "release_line": "28",
+   "relays": {
+    "R1_TRUC_V3": true,
+    "R3_P2A_SPEND": true,
+    "R4_EPHEMERAL_DUST": false,
+    "R5_SUB_1_SAT_VB": false,
+    "R6_OP_RETURN_UNCAPPED": false,
+    "R6A_OP_RETURN_SINGLE_BIG": false,
+    "R6B_OP_RETURN_MULTI": false,
+    "R7_TAPROOT_SPEND": true,
+    "R8_FULL_RBF_DEFAULT": true,
+    "R10_ZERO_FEE_PARENT_1P1C": true
+   }
+  },
+  {
+   "tag": "v28.2",
+   "date": "2025-06-19",
+   "version": "28.2.0",
+   "release_line": "28",
+   "relays": {
+    "R1_TRUC_V3": true,
+    "R3_P2A_SPEND": true,
+    "R4_EPHEMERAL_DUST": false,
+    "R5_SUB_1_SAT_VB": false,
+    "R6_OP_RETURN_UNCAPPED": false,
+    "R6A_OP_RETURN_SINGLE_BIG": false,
+    "R6B_OP_RETURN_MULTI": false,
+    "R7_TAPROOT_SPEND": true,
+    "R8_FULL_RBF_DEFAULT": true,
+    "R10_ZERO_FEE_PARENT_1P1C": true
+   }
+  },
+  {
+   "tag": "v28.3",
+   "date": "2025-10-16",
+   "version": "28.3.0",
+   "release_line": "28",
+   "relays": {
+    "R1_TRUC_V3": true,
+    "R3_P2A_SPEND": true,
+    "R4_EPHEMERAL_DUST": false,
+    "R5_SUB_1_SAT_VB": true,
+    "R6_OP_RETURN_UNCAPPED": false,
+    "R6A_OP_RETURN_SINGLE_BIG": false,
+    "R6B_OP_RETURN_MULTI": false,
+    "R7_TAPROOT_SPEND": true,
+    "R8_FULL_RBF_DEFAULT": true,
+    "R10_ZERO_FEE_PARENT_1P1C": true
+   }
+  },
+  {
+   "tag": "v28.4",
+   "date": "2026-03-16",
+   "version": "28.4.0",
+   "release_line": "28",
+   "relays": {
+    "R1_TRUC_V3": true,
+    "R3_P2A_SPEND": true,
+    "R4_EPHEMERAL_DUST": false,
+    "R5_SUB_1_SAT_VB": true,
+    "R6_OP_RETURN_UNCAPPED": false,
+    "R6A_OP_RETURN_SINGLE_BIG": false,
+    "R6B_OP_RETURN_MULTI": false,
+    "R7_TAPROOT_SPEND": true,
+    "R8_FULL_RBF_DEFAULT": true,
+    "R10_ZERO_FEE_PARENT_1P1C": true
+   }
+  },
+  {
+   "tag": "v29.0",
+   "date": "2025-04-11",
+   "version": "29.0.0",
+   "release_line": "29",
+   "relays": {
+    "R1_TRUC_V3": true,
+    "R3_P2A_SPEND": true,
+    "R4_EPHEMERAL_DUST": true,
+    "R5_SUB_1_SAT_VB": false,
+    "R6_OP_RETURN_UNCAPPED": false,
+    "R6A_OP_RETURN_SINGLE_BIG": false,
+    "R6B_OP_RETURN_MULTI": false,
+    "R7_TAPROOT_SPEND": true,
+    "R8_FULL_RBF_DEFAULT": true,
+    "R10_ZERO_FEE_PARENT_1P1C": true
+   }
+  },
+  {
+   "tag": "v29.1",
+   "date": "2025-09-03",
+   "version": "29.1.0",
+   "release_line": "29",
+   "relays": {
+    "R1_TRUC_V3": true,
+    "R3_P2A_SPEND": true,
+    "R4_EPHEMERAL_DUST": true,
+    "R5_SUB_1_SAT_VB": true,
+    "R6_OP_RETURN_UNCAPPED": false,
+    "R6A_OP_RETURN_SINGLE_BIG": false,
+    "R6B_OP_RETURN_MULTI": false,
+    "R7_TAPROOT_SPEND": true,
+    "R8_FULL_RBF_DEFAULT": true,
+    "R10_ZERO_FEE_PARENT_1P1C": true
+   }
+  },
+  {
+   "tag": "v29.2",
+   "date": "2025-10-10",
+   "version": "29.2.0",
+   "release_line": "29",
+   "relays": {
+    "R1_TRUC_V3": true,
+    "R3_P2A_SPEND": true,
+    "R4_EPHEMERAL_DUST": true,
+    "R5_SUB_1_SAT_VB": true,
+    "R6_OP_RETURN_UNCAPPED": false,
+    "R6A_OP_RETURN_SINGLE_BIG": false,
+    "R6B_OP_RETURN_MULTI": false,
+    "R7_TAPROOT_SPEND": true,
+    "R8_FULL_RBF_DEFAULT": true,
+    "R10_ZERO_FEE_PARENT_1P1C": true
+   }
+  },
+  {
+   "tag": "v29.3",
+   "date": "2026-02-09",
+   "version": "29.3.0",
+   "release_line": "29",
+   "relays": {
+    "R1_TRUC_V3": true,
+    "R3_P2A_SPEND": true,
+    "R4_EPHEMERAL_DUST": true,
+    "R5_SUB_1_SAT_VB": true,
+    "R6_OP_RETURN_UNCAPPED": false,
+    "R6A_OP_RETURN_SINGLE_BIG": false,
+    "R6B_OP_RETURN_MULTI": false,
+    "R7_TAPROOT_SPEND": true,
+    "R8_FULL_RBF_DEFAULT": true,
+    "R10_ZERO_FEE_PARENT_1P1C": true
+   }
+  },
+  {
+   "tag": "v29.4",
+   "date": "2026-07-08",
+   "version": "29.4.0",
+   "release_line": "29",
+   "relays": {
+    "R1_TRUC_V3": true,
+    "R3_P2A_SPEND": true,
+    "R4_EPHEMERAL_DUST": true,
+    "R5_SUB_1_SAT_VB": true,
+    "R6_OP_RETURN_UNCAPPED": false,
+    "R6A_OP_RETURN_SINGLE_BIG": false,
+    "R6B_OP_RETURN_MULTI": false,
+    "R7_TAPROOT_SPEND": true,
+    "R8_FULL_RBF_DEFAULT": true,
+    "R10_ZERO_FEE_PARENT_1P1C": true
+   }
+  },
+  {
+   "tag": "v29.5",
+   "date": "2026-10-26",
+   "version": "29.5.0",
+   "release_line": "29",
+   "relays": {
+    "R1_TRUC_V3": true,
+    "R3_P2A_SPEND": true,
+    "R4_EPHEMERAL_DUST": true,
+    "R5_SUB_1_SAT_VB": true,
+    "R6_OP_RETURN_UNCAPPED": false,
+    "R6A_OP_RETURN_SINGLE_BIG": false,
+    "R6B_OP_RETURN_MULTI": false,
+    "R7_TAPROOT_SPEND": true,
+    "R8_FULL_RBF_DEFAULT": true,
+    "R10_ZERO_FEE_PARENT_1P1C": true
+   }
+  },
+  {
+   "tag": "v30.0",
+   "date": "2025-10-09",
+   "version": "30.0.0",
+   "release_line": "30",
+   "relays": {
+    "R1_TRUC_V3": true,
+    "R3_P2A_SPEND": true,
+    "R4_EPHEMERAL_DUST": true,
+    "R5_SUB_1_SAT_VB": true,
+    "R6_OP_RETURN_UNCAPPED": true,
+    "R6A_OP_RETURN_SINGLE_BIG": true,
+    "R6B_OP_RETURN_MULTI": true,
+    "R7_TAPROOT_SPEND": true,
+    "R8_FULL_RBF_DEFAULT": true,
+    "R10_ZERO_FEE_PARENT_1P1C": true
+   }
+  },
+  {
+   "tag": "v30.1",
+   "date": "2025-12-18",
+   "version": "30.1.0",
+   "release_line": "30",
+   "relays": {
+    "R1_TRUC_V3": true,
+    "R3_P2A_SPEND": true,
+    "R4_EPHEMERAL_DUST": true,
+    "R5_SUB_1_SAT_VB": true,
+    "R6_OP_RETURN_UNCAPPED": true,
+    "R6A_OP_RETURN_SINGLE_BIG": true,
+    "R6B_OP_RETURN_MULTI": true,
+    "R7_TAPROOT_SPEND": true,
+    "R8_FULL_RBF_DEFAULT": true,
+    "R10_ZERO_FEE_PARENT_1P1C": true
+   }
+  },
+  {
+   "tag": "v30.2",
+   "date": "2026-01-09",
+   "version": "30.2.0",
+   "release_line": "30",
+   "relays": {
+    "R1_TRUC_V3": true,
+    "R3_P2A_SPEND": true,
+    "R4_EPHEMERAL_DUST": true,
+    "R5_SUB_1_SAT_VB": true,
+    "R6_OP_RETURN_UNCAPPED": true,
+    "R6A_OP_RETURN_SINGLE_BIG": true,
+    "R6B_OP_RETURN_MULTI": true,
+    "R7_TAPROOT_SPEND": true,
+    "R8_FULL_RBF_DEFAULT": true,
+    "R10_ZERO_FEE_PARENT_1P1C": true
+   }
+  },
+  {
+   "tag": "v30.3",
+   "date": "2026-07-06",
+   "version": "30.3.0",
+   "release_line": "30",
+   "relays": {
+    "R1_TRUC_V3": true,
+    "R3_P2A_SPEND": true,
+    "R4_EPHEMERAL_DUST": true,
+    "R5_SUB_1_SAT_VB": true,
+    "R6_OP_RETURN_UNCAPPED": true,
+    "R6A_OP_RETURN_SINGLE_BIG": true,
+    "R6B_OP_RETURN_MULTI": true,
+    "R7_TAPROOT_SPEND": true,
+    "R8_FULL_RBF_DEFAULT": true,
+    "R10_ZERO_FEE_PARENT_1P1C": true
+   }
+  },
+  {
+   "tag": "v30.4",
+   "date": "2026-10-26",
+   "version": "30.4.0",
+   "release_line": "30",
+   "relays": {
+    "R1_TRUC_V3": true,
+    "R3_P2A_SPEND": true,
+    "R4_EPHEMERAL_DUST": true,
+    "R5_SUB_1_SAT_VB": true,
+    "R6_OP_RETURN_UNCAPPED": true,
+    "R6A_OP_RETURN_SINGLE_BIG": true,
+    "R6B_OP_RETURN_MULTI": true,
+    "R7_TAPROOT_SPEND": true,
+    "R8_FULL_RBF_DEFAULT": true,
+    "R10_ZERO_FEE_PARENT_1P1C": true
+   }
+  },
+  {
+   "tag": "v31.0",
+   "date": "2026-04-15",
+   "version": "31.0.0",
+   "release_line": "31",
+   "relays": {
+    "R1_TRUC_V3": true,
+    "R3_P2A_SPEND": true,
+    "R4_EPHEMERAL_DUST": true,
+    "R5_SUB_1_SAT_VB": true,
+    "R6_OP_RETURN_UNCAPPED": true,
+    "R6A_OP_RETURN_SINGLE_BIG": true,
+    "R6B_OP_RETURN_MULTI": true,
+    "R7_TAPROOT_SPEND": true,
+    "R8_FULL_RBF_DEFAULT": true,
+    "R10_ZERO_FEE_PARENT_1P1C": true
+   }
+  },
+  {
+   "tag": "v31.1",
+   "date": "2026-07-06",
+   "version": "31.1.0",
+   "release_line": "31",
+   "relays": {
+    "R1_TRUC_V3": true,
+    "R3_P2A_SPEND": true,
+    "R4_EPHEMERAL_DUST": true,
+    "R5_SUB_1_SAT_VB": true,
+    "R6_OP_RETURN_UNCAPPED": true,
+    "R6A_OP_RETURN_SINGLE_BIG": true,
+    "R6B_OP_RETURN_MULTI": true,
+    "R7_TAPROOT_SPEND": true,
+    "R8_FULL_RBF_DEFAULT": true,
+    "R10_ZERO_FEE_PARENT_1P1C": true
+   }
+  },
+  {
+   "tag": "v31.2",
+   "date": "2026-10-26",
+   "version": "31.2.0",
+   "release_line": "31",
+   "relays": {
+    "R1_TRUC_V3": true,
+    "R3_P2A_SPEND": true,
+    "R4_EPHEMERAL_DUST": true,
+    "R5_SUB_1_SAT_VB": true,
+    "R6_OP_RETURN_UNCAPPED": true,
+    "R6A_OP_RETURN_SINGLE_BIG": true,
+    "R6B_OP_RETURN_MULTI": true,
+    "R7_TAPROOT_SPEND": true,
+    "R8_FULL_RBF_DEFAULT": true,
+    "R10_ZERO_FEE_PARENT_1P1C": true
+   }
+  },
+  {
+   "tag": "v32.0",
+   "date": "2026-10-21",
+   "version": "32.0.0",
+   "release_line": "32",
+   "relays": {
+    "R1_TRUC_V3": true,
+    "R3_P2A_SPEND": true,
+    "R4_EPHEMERAL_DUST": true,
+    "R5_SUB_1_SAT_VB": true,
+    "R6_OP_RETURN_UNCAPPED": true,
+    "R6A_OP_RETURN_SINGLE_BIG": true,
+    "R6B_OP_RETURN_MULTI": true,
+    "R7_TAPROOT_SPEND": true,
+    "R8_FULL_RBF_DEFAULT": true,
+    "R10_ZERO_FEE_PARENT_1P1C": true
+   }
+  },
+  {
+   "tag": "v32.1",
+   "date": "2026-10-26",
+   "version": "32.1.0",
+   "release_line": "32",
+   "relays": {
+    "R1_TRUC_V3": true,
+    "R3_P2A_SPEND": true,
+    "R4_EPHEMERAL_DUST": true,
+    "R5_SUB_1_SAT_VB": true,
+    "R6_OP_RETURN_UNCAPPED": true,
+    "R6A_OP_RETURN_SINGLE_BIG": true,
+    "R6B_OP_RETURN_MULTI": true,
+    "R7_TAPROOT_SPEND": true,
+    "R8_FULL_RBF_DEFAULT": true,
+    "R10_ZERO_FEE_PARENT_1P1C": true
+   }
+  }
+ ],
+ "knots_releases": [
+  {
+   "tag": "v0.20.0.knots20200614",
+   "date": "2020-06-16",
+   "version": "0.20.0",
+   "knots_date": "2020-06-14",
+   "release_line": "0.20",
+   "relays": {
+    "R1_TRUC_V3": false,
+    "R3_P2A_SPEND": false,
+    "R4_EPHEMERAL_DUST": false,
+    "R5_SUB_1_SAT_VB": false,
+    "R6_OP_RETURN_UNCAPPED": false,
+    "R6A_OP_RETURN_SINGLE_BIG": false,
+    "R6B_OP_RETURN_MULTI": false,
+    "R7_TAPROOT_SPEND": false,
+    "R8_FULL_RBF_DEFAULT": false,
+    "R10_ZERO_FEE_PARENT_1P1C": false
+   }
+  },
+  {
+   "tag": "v0.20.1.knots20200815",
+   "date": "2020-08-17",
+   "version": "0.20.1",
+   "knots_date": "2020-08-15",
+   "release_line": "0.20",
+   "relays": {
+    "R1_TRUC_V3": false,
+    "R3_P2A_SPEND": false,
+    "R4_EPHEMERAL_DUST": false,
+    "R5_SUB_1_SAT_VB": false,
+    "R6_OP_RETURN_UNCAPPED": false,
+    "R6A_OP_RETURN_SINGLE_BIG": false,
+    "R6B_OP_RETURN_MULTI": false,
+    "R7_TAPROOT_SPEND": false,
+    "R8_FULL_RBF_DEFAULT": false,
+    "R10_ZERO_FEE_PARENT_1P1C": false
+   }
+  },
+  {
+   "tag": "v0.21.0.knots20210130",
+   "date": "2021-01-31",
+   "version": "0.21.0",
+   "knots_date": "2021-01-30",
+   "release_line": "0.21",
+   "relays": {
+    "R1_TRUC_V3": false,
+    "R3_P2A_SPEND": false,
+    "R4_EPHEMERAL_DUST": false,
+    "R5_SUB_1_SAT_VB": false,
+    "R6_OP_RETURN_UNCAPPED": false,
+    "R6A_OP_RETURN_SINGLE_BIG": false,
+    "R6B_OP_RETURN_MULTI": false,
+    "R7_TAPROOT_SPEND": false,
+    "R8_FULL_RBF_DEFAULT": false,
+    "R10_ZERO_FEE_PARENT_1P1C": false
+   }
+  },
+  {
+   "tag": "v0.21.1.knots20210629",
+   "date": "2021-06-30",
+   "version": "0.21.1",
+   "knots_date": "2021-06-29",
+   "release_line": "0.21",
+   "relays": {
+    "R1_TRUC_V3": false,
+    "R3_P2A_SPEND": false,
+    "R4_EPHEMERAL_DUST": false,
+    "R5_SUB_1_SAT_VB": false,
+    "R6_OP_RETURN_UNCAPPED": false,
+    "R6A_OP_RETURN_SINGLE_BIG": false,
+    "R6B_OP_RETURN_MULTI": false,
+    "R7_TAPROOT_SPEND": true,
+    "R8_FULL_RBF_DEFAULT": false,
+    "R10_ZERO_FEE_PARENT_1P1C": false
+   }
+  },
+  {
+   "tag": "v21.2.knots20210629",
+   "date": "2021-12-16",
+   "version": "21.2.0",
+   "knots_date": "2021-06-29",
+   "release_line": "21",
+   "relays": {
+    "R1_TRUC_V3": false,
+    "R3_P2A_SPEND": false,
+    "R4_EPHEMERAL_DUST": false,
+    "R5_SUB_1_SAT_VB": false,
+    "R6_OP_RETURN_UNCAPPED": false,
+    "R6A_OP_RETURN_SINGLE_BIG": false,
+    "R6B_OP_RETURN_MULTI": false,
+    "R7_TAPROOT_SPEND": true,
+    "R8_FULL_RBF_DEFAULT": false,
+    "R10_ZERO_FEE_PARENT_1P1C": false
+   }
+  },
+  {
+   "tag": "v22.0.knots20211108",
+   "date": "2021-11-10",
+   "version": "22.0.0",
+   "knots_date": "2021-11-08",
+   "release_line": "22",
+   "relays": {
+    "R1_TRUC_V3": false,
+    "R3_P2A_SPEND": false,
+    "R4_EPHEMERAL_DUST": false,
+    "R5_SUB_1_SAT_VB": false,
+    "R6_OP_RETURN_UNCAPPED": false,
+    "R6A_OP_RETURN_SINGLE_BIG": false,
+    "R6B_OP_RETURN_MULTI": false,
+    "R7_TAPROOT_SPEND": true,
+    "R8_FULL_RBF_DEFAULT": false,
+    "R10_ZERO_FEE_PARENT_1P1C": false
+   }
+  },
+  {
+   "tag": "v23.0.knots20220529",
+   "date": "2022-05-29",
+   "version": "23.0.0",
+   "knots_date": "2022-05-29",
+   "release_line": "23",
+   "relays": {
+    "R1_TRUC_V3": false,
+    "R3_P2A_SPEND": false,
+    "R4_EPHEMERAL_DUST": false,
+    "R5_SUB_1_SAT_VB": false,
+    "R6_OP_RETURN_UNCAPPED": false,
+    "R6A_OP_RETURN_SINGLE_BIG": false,
+    "R6B_OP_RETURN_MULTI": false,
+    "R7_TAPROOT_SPEND": true,
+    "R8_FULL_RBF_DEFAULT": false,
+    "R10_ZERO_FEE_PARENT_1P1C": false
+   }
+  },
+  {
+   "tag": "v25.1.knots20231115",
+   "date": "2023-11-16",
+   "version": "25.1.0",
+   "knots_date": "2023-11-15",
+   "release_line": "25",
+   "relays": {
+    "R1_TRUC_V3": false,
+    "R3_P2A_SPEND": false,
+    "R4_EPHEMERAL_DUST": false,
+    "R5_SUB_1_SAT_VB": false,
+    "R6_OP_RETURN_UNCAPPED": false,
+    "R6A_OP_RETURN_SINGLE_BIG": false,
+    "R6B_OP_RETURN_MULTI": false,
+    "R7_TAPROOT_SPEND": true,
+    "R8_FULL_RBF_DEFAULT": true,
+    "R10_ZERO_FEE_PARENT_1P1C": false
+   }
+  },
+  {
+   "tag": "v26.1.knots20240325",
+   "date": "2024-03-26",
+   "version": "26.1.0",
+   "knots_date": "2024-03-25",
+   "release_line": "26",
+   "relays": {
+    "R1_TRUC_V3": false,
+    "R3_P2A_SPEND": false,
+    "R4_EPHEMERAL_DUST": false,
+    "R5_SUB_1_SAT_VB": false,
+    "R6_OP_RETURN_UNCAPPED": false,
+    "R6A_OP_RETURN_SINGLE_BIG": false,
+    "R6B_OP_RETURN_MULTI": false,
+    "R7_TAPROOT_SPEND": true,
+    "R8_FULL_RBF_DEFAULT": true,
+    "R10_ZERO_FEE_PARENT_1P1C": false
+   }
+  },
+  {
+   "tag": "v26.1.knots20240513",
+   "date": "2024-05-13",
+   "version": "26.1.0",
+   "knots_date": "2024-05-13",
+   "release_line": "26",
+   "relays": {
+    "R1_TRUC_V3": false,
+    "R3_P2A_SPEND": false,
+    "R4_EPHEMERAL_DUST": false,
+    "R5_SUB_1_SAT_VB": false,
+    "R6_OP_RETURN_UNCAPPED": false,
+    "R6A_OP_RETURN_SINGLE_BIG": false,
+    "R6B_OP_RETURN_MULTI": false,
+    "R7_TAPROOT_SPEND": true,
+    "R8_FULL_RBF_DEFAULT": true,
+    "R10_ZERO_FEE_PARENT_1P1C": false
+   }
+  },
+  {
+   "tag": "v27.1.knots20240621",
+   "date": "2024-06-22",
+   "version": "27.1.0",
+   "knots_date": "2024-06-21",
+   "release_line": "27",
+   "relays": {
+    "R1_TRUC_V3": true,
+    "R3_P2A_SPEND": false,
+    "R4_EPHEMERAL_DUST": false,
+    "R5_SUB_1_SAT_VB": false,
+    "R6_OP_RETURN_UNCAPPED": false,
+    "R6A_OP_RETURN_SINGLE_BIG": false,
+    "R6B_OP_RETURN_MULTI": false,
+    "R7_TAPROOT_SPEND": true,
+    "R8_FULL_RBF_DEFAULT": true,
+    "R10_ZERO_FEE_PARENT_1P1C": false
+   }
+  },
+  {
+   "tag": "v27.1.knots20240801",
+   "date": "2024-08-03",
+   "version": "27.1.0",
+   "knots_date": "2024-08-01",
+   "release_line": "27",
+   "relays": {
+    "R1_TRUC_V3": true,
+    "R3_P2A_SPEND": false,
+    "R4_EPHEMERAL_DUST": false,
+    "R5_SUB_1_SAT_VB": false,
+    "R6_OP_RETURN_UNCAPPED": false,
+    "R6A_OP_RETURN_SINGLE_BIG": false,
+    "R6B_OP_RETURN_MULTI": false,
+    "R7_TAPROOT_SPEND": true,
+    "R8_FULL_RBF_DEFAULT": true,
+    "R10_ZERO_FEE_PARENT_1P1C": false
+   }
+  },
+  {
+   "tag": "v28.1.knots20250305",
+   "date": "2025-03-06",
+   "version": "28.1.0",
+   "knots_date": "2025-03-05",
+   "release_line": "28",
+   "relays": {
+    "R1_TRUC_V3": true,
+    "R3_P2A_SPEND": true,
+    "R4_EPHEMERAL_DUST": false,
+    "R5_SUB_1_SAT_VB": false,
+    "R6_OP_RETURN_UNCAPPED": false,
+    "R6A_OP_RETURN_SINGLE_BIG": false,
+    "R6B_OP_RETURN_MULTI": false,
+    "R7_TAPROOT_SPEND": true,
+    "R8_FULL_RBF_DEFAULT": true,
+    "R10_ZERO_FEE_PARENT_1P1C": false
+   }
+  },
+  {
+   "tag": "v29.1.knots20250903",
+   "date": "2025-09-03",
+   "version": "29.1.0",
+   "knots_date": "2025-09-03",
+   "release_line": "29",
+   "relays": {
+    "R1_TRUC_V3": true,
+    "R3_P2A_SPEND": true,
+    "R4_EPHEMERAL_DUST": false,
+    "R5_SUB_1_SAT_VB": false,
+    "R6_OP_RETURN_UNCAPPED": false,
+    "R6A_OP_RETURN_SINGLE_BIG": false,
+    "R6B_OP_RETURN_MULTI": false,
+    "R7_TAPROOT_SPEND": true,
+    "R8_FULL_RBF_DEFAULT": true,
+    "R10_ZERO_FEE_PARENT_1P1C": false
+   }
+  },
+  {
+   "tag": "v29.2.knots20251010",
+   "date": "2025-10-10",
+   "version": "29.2.0",
+   "knots_date": "2025-10-10",
+   "release_line": "29",
+   "relays": {
+    "R1_TRUC_V3": true,
+    "R3_P2A_SPEND": true,
+    "R4_EPHEMERAL_DUST": false,
+    "R5_SUB_1_SAT_VB": false,
+    "R6_OP_RETURN_UNCAPPED": false,
+    "R6A_OP_RETURN_SINGLE_BIG": false,
+    "R6B_OP_RETURN_MULTI": false,
+    "R7_TAPROOT_SPEND": true,
+    "R8_FULL_RBF_DEFAULT": true,
+    "R10_ZERO_FEE_PARENT_1P1C": false
+   }
+  },
+  {
+   "tag": "v29.2.knots20251110",
+   "date": "2025-11-10",
+   "version": "29.2.0",
+   "knots_date": "2025-11-10",
+   "release_line": "29",
+   "relays": {
+    "R1_TRUC_V3": true,
+    "R3_P2A_SPEND": true,
+    "R4_EPHEMERAL_DUST": false,
+    "R5_SUB_1_SAT_VB": false,
+    "R6_OP_RETURN_UNCAPPED": false,
+    "R6A_OP_RETURN_SINGLE_BIG": false,
+    "R6B_OP_RETURN_MULTI": false,
+    "R7_TAPROOT_SPEND": true,
+    "R8_FULL_RBF_DEFAULT": true,
+    "R10_ZERO_FEE_PARENT_1P1C": false
+   }
+  },
+  {
+   "tag": "v29.3.knots20260210",
+   "date": "2026-02-10",
+   "version": "29.3.0",
+   "knots_date": "2026-02-10",
+   "release_line": "29",
+   "relays": {
+    "R1_TRUC_V3": true,
+    "R3_P2A_SPEND": true,
+    "R4_EPHEMERAL_DUST": false,
+    "R5_SUB_1_SAT_VB": false,
+    "R6_OP_RETURN_UNCAPPED": false,
+    "R6A_OP_RETURN_SINGLE_BIG": false,
+    "R6B_OP_RETURN_MULTI": false,
+    "R7_TAPROOT_SPEND": true,
+    "R8_FULL_RBF_DEFAULT": true,
+    "R10_ZERO_FEE_PARENT_1P1C": false
+   }
+  },
+  {
+   "tag": "v29.3.knots20260507",
+   "date": "2026-05-07",
+   "version": "29.3.0",
+   "knots_date": "2026-05-07",
+   "release_line": "29",
+   "relays": {
+    "R1_TRUC_V3": true,
+    "R3_P2A_SPEND": true,
+    "R4_EPHEMERAL_DUST": false,
+    "R5_SUB_1_SAT_VB": false,
+    "R6_OP_RETURN_UNCAPPED": false,
+    "R6A_OP_RETURN_SINGLE_BIG": false,
+    "R6B_OP_RETURN_MULTI": false,
+    "R7_TAPROOT_SPEND": true,
+    "R8_FULL_RBF_DEFAULT": true,
+    "R10_ZERO_FEE_PARENT_1P1C": false
+   }
+  },
+  {
+   "tag": "v29.3.knots20260508",
+   "date": "2026-05-08",
+   "version": "29.3.0",
+   "knots_date": "2026-05-08",
+   "release_line": "29",
+   "relays": {
+    "R1_TRUC_V3": true,
+    "R3_P2A_SPEND": true,
+    "R4_EPHEMERAL_DUST": false,
+    "R5_SUB_1_SAT_VB": false,
+    "R6_OP_RETURN_UNCAPPED": false,
+    "R6A_OP_RETURN_SINGLE_BIG": false,
+    "R6B_OP_RETURN_MULTI": false,
+    "R7_TAPROOT_SPEND": true,
+    "R8_FULL_RBF_DEFAULT": true,
+    "R10_ZERO_FEE_PARENT_1P1C": false
+   }
+  },
+  {
+   "tag": "v29.4.knots20260508",
+   "date": "2026-08-07",
+   "version": "29.4.0",
+   "knots_date": "2026-05-08",
+   "release_line": "29",
+   "relays": {
+    "R1_TRUC_V3": true,
+    "R3_P2A_SPEND": true,
+    "R4_EPHEMERAL_DUST": false,
+    "R5_SUB_1_SAT_VB": false,
+    "R6_OP_RETURN_UNCAPPED": false,
+    "R6A_OP_RETURN_SINGLE_BIG": false,
+    "R6B_OP_RETURN_MULTI": false,
+    "R7_TAPROOT_SPEND": true,
+    "R8_FULL_RBF_DEFAULT": true,
+    "R10_ZERO_FEE_PARENT_1P1C": false
+   }
+  },
+  {
+   "tag": "v29.4.1.knots20260508",
+   "date": "2026-09-02",
+   "version": "29.4.1",
+   "knots_date": "2026-05-08",
+   "release_line": "29",
+   "relays": {
+    "R1_TRUC_V3": true,
+    "R3_P2A_SPEND": true,
+    "R4_EPHEMERAL_DUST": false,
+    "R5_SUB_1_SAT_VB": false,
+    "R6_OP_RETURN_UNCAPPED": false,
+    "R6A_OP_RETURN_SINGLE_BIG": false,
+    "R6B_OP_RETURN_MULTI": false,
+    "R7_TAPROOT_SPEND": true,
+    "R8_FULL_RBF_DEFAULT": true,
+    "R10_ZERO_FEE_PARENT_1P1C": false
+   }
+  },
+  {
+   "tag": "v29.4.2.knots20260508",
+   "date": "2026-09-21",
+   "version": "29.4.2",
+   "knots_date": "2026-05-08",
+   "release_line": "29",
+   "relays": {
+    "R1_TRUC_V3": true,
+    "R3_P2A_SPEND": true,
+    "R4_EPHEMERAL_DUST": false,
+    "R5_SUB_1_SAT_VB": false,
+    "R6_OP_RETURN_UNCAPPED": false,
+    "R6A_OP_RETURN_SINGLE_BIG": false,
+    "R6B_OP_RETURN_MULTI": false,
+    "R7_TAPROOT_SPEND": true,
+    "R8_FULL_RBF_DEFAULT": true,
+    "R10_ZERO_FEE_PARENT_1P1C": false
+   }
+  },
+  {
+   "tag": "v29.4.3.knots20260508",
+   "date": "2026-10-27",
+   "version": "29.4.3",
+   "knots_date": "2026-05-08",
+   "release_line": "29",
+   "relays": {
+    "R1_TRUC_V3": true,
+    "R3_P2A_SPEND": true,
+    "R4_EPHEMERAL_DUST": false,
+    "R5_SUB_1_SAT_VB": false,
+    "R6_OP_RETURN_UNCAPPED": false,
+    "R6A_OP_RETURN_SINGLE_BIG": false,
+    "R6B_OP_RETURN_MULTI": false,
+    "R7_TAPROOT_SPEND": true,
+    "R8_FULL_RBF_DEFAULT": true,
+    "R10_ZERO_FEE_PARENT_1P1C": false
+   }
+  },
+  {
+   "tag": "v29.5.knots20260508",
+   "date": "2026-11-06",
+   "version": "29.5.0",
+   "knots_date": "2026-05-08",
+   "release_line": "29",
+   "relays": {
+    "R1_TRUC_V3": true,
+    "R3_P2A_SPEND": true,
+    "R4_EPHEMERAL_DUST": false,
+    "R5_SUB_1_SAT_VB": false,
+    "R6_OP_RETURN_UNCAPPED": false,
+    "R6A_OP_RETURN_SINGLE_BIG": false,
+    "R6B_OP_RETURN_MULTI": false,
+    "R7_TAPROOT_SPEND": true,
+    "R8_FULL_RBF_DEFAULT": true,
+    "R10_ZERO_FEE_PARENT_1P1C": false
+   }
+  }
+ ]
+}

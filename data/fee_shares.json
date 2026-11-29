@@ -1,0 +1,274 @@
+{
+ "window": [
+  850000,
+  974394
+ ],
+ "subsidy_sat": 312500000,
+ "window_days": 90,
+ "empty_blocks": 257,
+ "rules": {
+  "R5_SUB_1_SAT_VB": {
+   "column": "fee_r5_sub1",
+   "t50": "2025-07-22",
+   "window_end": "2025-10-19",
+   "adopting_pools": 19,
+   "adopters_90d": {
+    "blocks": 11042,
+    "rule_fees_sat": 915265344,
+    "fee_income_sat": 29073376539,
+    "share_of_fees": 0.03148121934761284,
+    "share_of_revenue": 0.0002630300804721894,
+    "sat_per_block": 82889.45335989857,
+    "median_block_fees_sat": 2040342.5
+   },
+   "adopters_post": {
+    "blocks": 62508,
+    "rule_fees_sat": 5709701075,
+    "fee_income_sat": 132348039892,
+    "share_of_fees": 0.043141561292931035,
+    "share_of_revenue": 0.00029033217791440215,
+    "sat_per_block": 91343.52522877071,
+    "median_block_fees_sat": 1671720.5
+   },
+   "network_90d": {
+    "blocks": 13277,
+    "rule_fees_sat": 917879505,
+    "fee_income_sat": 35089643349,
+    "share_of_fees": 0.026158131499679608,
+    "share_of_revenue": 0.00021937048977987885,
+    "sat_per_block": 69133.05001129773,
+    "median_block_fees_sat": 2051436.0
+   }
+  },
+  "R6A_OP_RETURN_SINGLE_BIG": {
+   "column": "fee_r6a",
+   "t50": "2026-05-08",
+   "window_end": "2026-08-05",
+   "adopting_pools": 9,
+   "adopters_90d": {
+    "blocks": 8389,
+    "rule_fees_sat": 13684461,
+    "fee_income_sat": 18334642617,
+    "share_of_fees": 0.0007463718429565504,
+    "share_of_revenue": 5.183709917741049e-06,
+    "sat_per_block": 1631.2386458457504,
+    "median_block_fees_sat": 1783799.0
+   },
+   "adopters_post": {
+    "blocks": 32941,
+    "rule_fees_sat": 92297490,
+    "fee_income_sat": 92337564868,
+    "share_of_fees": 0.0009995659960487665,
+    "share_of_revenue": 8.886379248205186e-06,
+    "sat_per_block": 2801.90309948089,
+    "median_block_fees_sat": 1927163.0
+   },
+   "network_90d": {
+    "blocks": 12846,
+    "rule_fees_sat": 13705160,
+    "fee_income_sat": 28048098074,
+    "share_of_fees": 0.0004886306359825659,
+    "share_of_revenue": 3.3903328937858536e-06,
+    "sat_per_block": 1066.8815195391562,
+    "median_block_fees_sat": 1767239.0
+   }
+  },
+  "R6B_OP_RETURN_MULTI": {
+   "column": "fee_r6b",
+   "t50": "2026-05-10",
+   "window_end": "2026-08-07",
+   "adopting_pools": 8,
+   "adopters_90d": {
+    "blocks": 8284,
+    "rule_fees_sat": 4290870,
+    "fee_income_sat": 18061136824,
+    "share_of_fees": 0.0002375747463635958,
+    "share_of_revenue": 1.6460225826822911e-06,
+    "sat_per_block": 517.9707870593916,
+    "median_block_fees_sat": 1782547.5
+   },
+   "adopters_post": {
+    "blocks": 27375,
+    "rule_fees_sat": 139175440,
+    "fee_income_sat": 59870563808,
+    "share_of_fees": 0.00232460546799466,
+    "share_of_revenue": 1.6155842118554198e-05,
+    "sat_per_block": 5084.034337899543,
+    "median_block_fees_sat": 1708583.0
+   },
+   "network_90d": {
+    "blocks": 12814,
+    "rule_fees_sat": 4309185,
+    "fee_income_sat": 27801883765,
+    "share_of_fees": 0.00015499615193071434,
+    "share_of_revenue": 1.068699395939284e-06,
+    "sat_per_block": 336.2872639300765,
+    "median_block_fees_sat": 1761767.0
+   }
+  },
+  "R1_TRUC_V3": {
+   "column": "fee_r1_truc",
+   "t50": "2025-06-04",
+   "window_end": "2025-09-01",
+   "adopting_pools": 11,
+   "adopters_90d": {
+    "blocks": 9574,
+    "rule_fees_sat": 4556557,
+    "fee_income_sat": 28371721257,
+    "share_of_fees": 0.0001606020642429576,
+    "share_of_revenue": 1.5086704565988574e-06,
+    "sat_per_block": 475.93033214957177,
+    "median_block_fees_sat": 2386389.0
+   },
+   "adopters_post": {
+    "blocks": 63582,
+    "rule_fees_sat": 54509305,
+    "fee_income_sat": 139454658323,
+    "share_of_fees": 0.0003908747520914465,
+    "share_of_revenue": 2.7242625346318524e-06,
+    "sat_per_block": 857.3071781321757,
+    "median_block_fees_sat": 1725468.0
+   },
+   "network_90d": {
+    "blocks": 13071,
+    "rule_fees_sat": 4563040,
+    "fee_income_sat": 39254924631,
+    "share_of_fees": 0.0001162412115904694,
+    "share_of_revenue": 1.1064751953728572e-06,
+    "sat_per_block": 349.0964731084079,
+    "median_block_fees_sat": 2430252.0
+   }
+  },
+  "R10_ZERO_FEE_PARENT_1P1C": {
+   "column": "fee_r10_pkg",
+   "t50": "2025-06-14",
+   "window_end": "2025-09-11",
+   "adopting_pools": 11,
+   "adopters_90d": {
+    "blocks": 9655,
+    "rule_fees_sat": 4527804,
+    "fee_income_sat": 28144459453,
+    "share_of_fees": 0.00016087727702005547,
+    "share_of_revenue": 1.4868014588509031e-06,
+    "sat_per_block": 468.9595028482652,
+    "median_block_fees_sat": 2332157.0
+   },
+   "adopters_post": {
+    "blocks": 62270,
+    "rule_fees_sat": 22740350,
+    "fee_income_sat": 134674978374,
+    "share_of_fees": 0.0001688535634054365,
+    "share_of_revenue": 1.160574257241284e-06,
+    "sat_per_block": 365.1894973502489,
+    "median_block_fees_sat": 1706110.5
+   },
+   "network_90d": {
+    "blocks": 13162,
+    "rule_fees_sat": 4565807,
+    "fee_income_sat": 39080971166,
+    "share_of_fees": 0.00011682941502672278,
+    "share_of_revenue": 1.0996099499172617e-06,
+    "sat_per_block": 346.89310135237804,
+    "median_block_fees_sat": 2375783.0
+   }
+  },
+  "R4_EPHEMERAL_DUST": {
+   "column": "fee_r4_pkg",
+   "t50": "2026-05-30",
+   "window_end": "2026-08-27",
+   "adopting_pools": 9,
+   "adopters_90d": {
+    "blocks": 11067,
+    "rule_fees_sat": 939536,
+    "fee_income_sat": 24912573040,
+    "share_of_fees": 3.771332645935315e-05,
+    "share_of_revenue": 2.6972195739719187e-07,
+    "sat_per_block": 84.89527423872775,
+    "median_block_fees_sat": 1821773.0
+   },
+   "adopters_post": {
+    "blocks": 39872,
+    "rule_fees_sat": 3840818,
+    "fee_income_sat": 84414748191,
+    "share_of_fees": 4.549937164190338e-05,
+    "share_of_revenue": 3.061775361464253e-07,
+    "sat_per_block": 96.3287018459069,
+    "median_block_fees_sat": 1675782.0
+   },
+   "network_90d": {
+    "blocks": 12737,
+    "rule_fees_sat": 939536,
+    "fee_income_sat": 28633424005,
+    "share_of_fees": 3.281256198476079e-05,
+    "share_of_revenue": 2.3435985862872122e-07,
+    "sat_per_block": 73.76430870691685,
+    "median_block_fees_sat": 1817430.0
+   }
+  },
+  "R3_P2A_SPEND": {
+   "column": "fee_r3_l2",
+   "t50": "2026-05-30",
+   "window_end": "2026-08-27",
+   "adopting_pools": 9,
+   "adopters_90d": {
+    "blocks": 11067,
+    "rule_fees_sat": 985581,
+    "fee_income_sat": 24912573040,
+    "share_of_fees": 3.956158998179499e-05,
+    "share_of_revenue": 2.829405541602256e-07,
+    "sat_per_block": 89.05584169151531,
+    "median_block_fees_sat": 1821773.0
+   },
+   "adopters_post": {
+    "blocks": 41223,
+    "rule_fees_sat": 3457265,
+    "fee_income_sat": 90119162957,
+    "share_of_fees": 3.836326133709897e-05,
+    "share_of_revenue": 2.665111988041706e-07,
+    "sat_per_block": 83.86737986075734,
+    "median_block_fees_sat": 1716213.0
+   },
+   "network_90d": {
+    "blocks": 12737,
+    "rule_fees_sat": 985581,
+    "fee_income_sat": 28633424005,
+    "share_of_fees": 3.4420647695780174e-05,
+    "share_of_revenue": 2.458454213858263e-07,
+    "sat_per_block": 77.3793671979273,
+    "median_block_fees_sat": 1817430.0
+   }
+  }
+ },
+ "pre_v30_opreturn": {
+  "pools": [
+   "f2pool",
+   "marapool"
+  ],
+  "until": "2025-10-09",
+  "direct_intake": {
+   "blocks": 10491,
+   "rule_fees_sat": 148418403,
+   "fee_income_sat": 61375003271,
+   "share_of_fees": 0.0024182223232585708,
+   "share_of_revenue": 4.4439142273597565e-05,
+   "sat_per_block": 14147.212181870174,
+   "median_block_fees_sat": 3996710.0
+  },
+  "other_pools": {
+   "blocks": 57755,
+   "rule_fees_sat": 57051,
+   "fee_income_sat": 340819506789,
+   "share_of_fees": 1.6739358770130504e-07,
+   "share_of_revenue": 3.1024091935273808e-09,
+   "sat_per_block": 0.9878105791706345,
+   "median_block_fees_sat": 4056547.0
+  }
+ },
+ "summary": {
+  "sub1_share_of_fees": 0.03148121934761284,
+  "max_other_rule": "R6A_OP_RETURN_SINGLE_BIG",
+  "max_other_share_of_fees": 0.0007463718429565504,
+  "sub1_over_max_other": 42.17900185369868,
+  "code_rules_max_share_of_fees": 0.00016087727702005547
+ }
+}

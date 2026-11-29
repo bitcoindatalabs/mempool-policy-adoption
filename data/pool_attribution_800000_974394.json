@@ -1,0 +1,187 @@
+{
+ "attribution": {
+  "source": "mining-pools-data@59dc205 (attribution/blocks_<year>.parquet)",
+  "pools_data_commit": "59dc20540b328e4c329c858ed213776cc6543cb2",
+  "year_md5s": {
+   "2023": "9c7694c9614dbc90113449d5212545cf",
+   "2024": "ba53497374efd85d1b39357037ed83c9",
+   "2025": "ef19a2aacbb2b8b1f1d9d1f3c5e46edf",
+   "2026": "8b30a6fb3bea61f9113fd08e1409cf4a"
+  },
+  "registry": "data/pools_enriched.json",
+  "registry_md5": "4d261ec50634ae801528ad97f64642bd",
+  "registry_version": "5fed73568dacbed3",
+  "resolver_version": "2026-11-13.1",
+  "sources": {
+   "bitcoin-data": {
+    "repo": "bitcoin-data/mining-pools",
+    "branch": "generated",
+    "sha": "0158b59ac47ac1b6f1df2704c98f2576f6d5391d",
+    "file": "pools.json",
+    "md5": "6bef0927cc10e6ef23aa7538322d48e4"
+   },
+   "mempool": {
+    "repo": "mempool/mining-pools",
+    "branch": "master",
+    "sha": "d2ddbfa37da1d260225b74db04f939871f78e17b",
+    "file": "pools-v2.json",
+    "md5": "e723835350ee7303b5620c7ae31d64a9"
+   },
+   "supplement": {
+    "file": "sources/pools_supplement.json",
+    "md5": "de40e31059c0bfc9c22c0d9b509067d7"
+   }
+  },
+  "jlopp": {
+   "file": "/data/bitcoin/data/mining/blocks.csv",
+   "heights": "0-869305",
+   "status": "frozen, not refreshed",
+   "md5": "af8b4047bf79107bcb5004610ee68174"
+  }
+ },
+ "generic_tags": [
+  "BTCPool",
+  "ckpool"
+ ],
+ "generic_slugs": [
+  "btcpool(unidentified)"
+ ],
+ "coverage": {
+  "800000-974394": {
+   "blocks": 174395,
+   "unknown": 95,
+   "resolved_share": 0.99946,
+   "unknown_by_reason": {
+    "no_evidence": 60,
+    "software_tag_only": 35
+   },
+   "software_tag_only_by_tag": {
+    "ckpool": 35
+   },
+   "resolved_share_min_10000_bucket": 0.9975,
+   "by_method": {
+    "regex": 165101,
+    "tag": 8253,
+    "payout": 944,
+    "unknown": 60,
+    "generic": 35,
+    "cooccurrence": 2
+   },
+   "resolved_by_method": {
+    "regex": 165101,
+    "tag": 8253,
+    "payout": 944,
+    "cooccurrence": 2
+   }
+  },
+  "850000-974394": {
+   "blocks": 124395,
+   "unknown": 75,
+   "resolved_share": 0.9994,
+   "unknown_by_reason": {
+    "no_evidence": 44,
+    "software_tag_only": 31
+   },
+   "software_tag_only_by_tag": {
+    "ckpool": 31
+   },
+   "resolved_share_min_10000_bucket": 0.9975,
+   "by_method": {
+    "regex": 118163,
+    "tag": 5673,
+    "payout": 482,
+    "unknown": 44,
+    "generic": 31,
+    "cooccurrence": 2
+   },
+   "resolved_by_method": {
+    "regex": 118163,
+    "tag": 5673,
+    "payout": 482,
+    "cooccurrence": 2
+   }
+  },
+  "949460-974394": {
+   "blocks": 24935,
+   "unknown": 18,
+   "resolved_share": 0.99928,
+   "unknown_by_reason": {
+    "no_evidence": 15,
+    "software_tag_only": 3
+   },
+   "software_tag_only_by_tag": {
+    "ckpool": 3
+   },
+   "resolved_share_min_10000_bucket": 0.99777,
+   "by_method": {
+    "regex": 23875,
+    "tag": 1007,
+    "payout": 33,
+    "unknown": 15,
+    "generic": 3,
+    "cooccurrence": 2
+   },
+   "resolved_by_method": {
+    "regex": 23875,
+    "tag": 1007,
+    "payout": 33,
+    "cooccurrence": 2
+   }
+  }
+ },
+ "antpool_friends_slugs_seen": [
+  "antpool",
+  "binancepool",
+  "braiinspool",
+  "cloverpool",
+  "luxor",
+  "miningsquared",
+  "poolin",
+  "secpool",
+  "ultimuspool"
+ ],
+ "antpool_friends_slugs_never_seen": [
+  "btccom",
+  "rawpool",
+  "sigmapool"
+ ],
+ "share_last_52560_blocks_top15": {
+  "foundryusa": 0.2799,
+  "antpool": 0.1827,
+  "f2pool": 0.1292,
+  "viabtc": 0.0995,
+  "spiderpool": 0.0861,
+  "marapool": 0.0505,
+  "secpool": 0.0426,
+  "luxor": 0.0323,
+  "oceanxyz": 0.0218,
+  "binancepool": 0.0198,
+  "braiinspool": 0.0147,
+  "sbicrypto": 0.0131,
+  "cloverpool": 0.0064,
+  "nicehash": 0.004,
+  "whitepool": 0.0039
+ },
+ "antpool_friends_share_last_52560_blocks": 0.3057,
+ "jlopp_agreement": {
+  "blocks": 69306,
+  "both_known": 69227,
+  "agree_share": 0.99999,
+  "top_disagreements": [
+   {
+    "jlopp_slug": "50btc",
+    "pool_slug": "viabtc",
+    "n": 1
+   }
+  ],
+  "we_unknown_jlopp_known": 0,
+  "we_known_jlopp_unknown": 42
+ },
+ "verify_from_chain_lake": {
+  "pools_data_commit": "59dc20540b328e4c329c858ed213776cc6543cb2",
+  "blocks": 174395,
+  "blocks_differing": 0,
+  "examples": [],
+  "bdl063_blocks_differing": 0
+ }
+}

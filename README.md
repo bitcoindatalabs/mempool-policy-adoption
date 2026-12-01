@@ -2,8 +2,10 @@
 
 Saurabh Kumar, Bitcoin Data Labs
 
-**Paper:** the arXiv identifier is added here on announcement ·
-[Bitcoin Data Labs research](https://bitcoindatalabs.org/research.html#mempool-policy-adoption)
+**Paper:** [arXiv:2611.39760](https://arxiv.org/abs/2611.39760) ([HTML](https://arxiv.org/html/2611.39760),
+[PDF](https://arxiv.org/pdf/2611.39760)) · DOI [10.48550/arXiv.2611.39760](https://doi.org/10.48550/arXiv.2611.39760)
+· [Bitcoin Data Labs research](https://bitcoindatalabs.org/research.html#mempool-policy-adoption) ·
+[plain-language guide](https://bitcoindatalabs.github.io/deep-dives/analyses/2026-11-who-sets-mempool-policy/)
 Part of a series on how Bitcoin's open-source software reaches the people who run it, after
 [*Does Client Diversity Protect the Lightning Network?*](https://github.com/bitcoindatalabs/ln-client-diversity)
 (arXiv:2610.20952), [*Who Patches the Lightning Network?*](https://github.com/bitcoindatalabs/ln-upgrade-dynamics)
@@ -114,10 +116,13 @@ Please cite the paper (GitHub's *Cite this repository* button gives the same ent
   title  = {Who Sets Bitcoin's Mempool Policy? Evidence from Blocks and Node Snapshots, 2024--2026},
   author = {Saurabh Kumar},
   year   = {2026},
-  url    = {https://github.com/bitcoindatalabs/mempool-policy-adoption}
+  eprint = {2611.39760},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CR},
+  doi    = {10.48550/arXiv.2611.39760},
+  url    = {https://arxiv.org/abs/2611.39760}
 }
 ```
-The arXiv identifier and DOI are added here on announcement.
 
 ## License
 Code: MIT (see `LICENSE`). Aggregates derived from KIT's monitor data are shared under CC BY 4.0 with attribution to

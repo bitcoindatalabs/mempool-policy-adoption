@@ -10,7 +10,7 @@ authors:
 repository-code: "https://github.com/bitcoindatalabs/mempool-policy-adoption"
 url: "https://bitcoindatalabs.org/research.html#mempool-policy-adoption"
 license: MIT
-version: v1.0-arxiv
+version: v1.0.0
 date-released: 2026-11-29
 keywords:
   - Bitcoin
@@ -23,3 +23,16 @@ keywords:
   - open-source software
   - measurement
   - Bitcoin Data Labs
+preferred-citation:
+  type: article
+  title: "Who Sets Bitcoin's Mempool Policy? Evidence from Blocks and Node Snapshots, 2024-2026"
+  authors:
+    - family-names: Kumar
+      given-names: Saurabh
+      affiliation: Bitcoin Data Labs
+      orcid: "https://orcid.org/0009-0004-7944-3492"
+  journal: "arXiv preprint arXiv:2611.39760"
+  year: 2026
+  month: 11
+  doi: 10.48550/arXiv.2611.39760
+  url: "https://arxiv.org/abs/2611.39760"

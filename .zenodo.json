@@ -1,0 +1,51 @@
+{
+  "title": "Code and Aggregate Data for: Who Sets Bitcoin's Mempool Policy? Evidence from Blocks and Node Snapshots, 2024-2026",
+  "description": "Code, aggregate data and LaTeX source for a study that dates seven Bitcoin Core mempool-policy changes of 2024-2026 for 22 mining pools across 124,395 blocks (to block 974,394, 3 November 2026), beside daily snapshots of reachable nodes to 15 November 2026 (arXiv:2611.39760).",
+  "upload_type": "software",
+  "license": "mit",
+  "creators": [
+    {
+      "name": "Kumar, Saurabh",
+      "affiliation": "Bitcoin Data Labs",
+      "orcid": "0009-0004-7944-3492"
+    }
+  ],
+  "keywords": [
+    "Bitcoin",
+    "Mempool Policy",
+    "Transaction Relay",
+    "Mining Pools",
+    "Block Templates",
+    "Lightning Network",
+    "Software Adoption",
+    "Bitcoin Data Labs"
+  ],
+  "communities": [],
+  "related_identifiers": [
+    {
+      "identifier": "10.48550/arXiv.2611.39760",
+      "relation": "isSupplementTo",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.14627525",
+      "relation": "isDerivedFrom",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.48550/arXiv.2611.16311",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.48550/arXiv.2610.30350",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.48550/arXiv.2610.20952",
+      "relation": "references",
+      "scheme": "doi"
+    }
+  ]
+}
